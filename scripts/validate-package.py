@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 import posixpath
 import re
+import struct
 import subprocess
 import sys
 import tempfile
@@ -31,6 +32,20 @@ def validate(root: Path) -> dict:
         assert not Path(name).is_absolute() and ".." not in Path(name).parts
         data = (root / name).read_bytes()
         assert hashlib.sha256(data).hexdigest() == digest, f"Changed export: {name}"
+        if name.endswith(".png"):
+            assert name == "docs/social-card.png", "Unexpected binary asset"
+            assert data[:8] == b"\x89PNG\r\n\x1a\n", "Invalid social card PNG"
+            assert struct.unpack(">II", data[16:24]) == (1200, 630), "Incorrect social card crop"
+            offset = 8
+            while offset < len(data):
+                size = struct.unpack(">I", data[offset:offset + 4])[0]
+                kind = data[offset + 4:offset + 8]
+                assert kind not in {b"tEXt", b"zTXt", b"iTXt", b"eXIf", b"tIME"}, "Private or variable image metadata"
+                offset += size + 12
+                if kind == b"IEND":
+                    break
+            assert offset == len(data), "Invalid PNG chunk boundaries"
+            continue
         text = data.decode()
         # Literal paths and credentials are forbidden; Ethan's public template identity is intentional.
         for pattern in [r"/" + r"Users/[A-Za-z]", r"https?://(?:local" r"host|127\.0\.0\.1)",
@@ -56,6 +71,8 @@ def validate_links(root: Path, files: dict) -> int:
     """Check Markdown and actual HTML local destinations in the export. — GPT-6.1 Sol"""
     count = 0
     for name in files:
+        if not name.endswith((".md", ".html")):
+            continue
         text = (root / name).read_text()
         if name.endswith(".md"):
             links = re.findall(r"\[[^\]]+\]\(([^)]+)\)", text)
@@ -63,6 +80,13 @@ def validate_links(root: Path, files: dict) -> int:
             parser = PageLinks()
             parser.feed(text)
             assert parser.has_lang and parser.has_title and parser.has_viewport, f"Incomplete HTML metadata: {name}"
+            if name == "docs/index.html":
+                for key in ("og:title", "og:description", "twitter:title", "twitter:description"):
+                    assert parser.metadata.get(key), f"Missing social metadata: {key}"
+                for key in ("og:image", "twitter:image"):
+                    assert parser.metadata.get(key) == "https://ethansk.github.io/whats-next/social-card.png", f"Incorrect social image: {key}"
+                assert parser.metadata.get("twitter:card") == "summary_large_image"
+                assert "docs/social-card.png" in files, "Missing social card"
             links = parser.links
         else:
             continue
@@ -133,12 +157,15 @@ class PageLinks(HTMLParser):
         self.has_lang = False
         self.has_title = False
         self.has_viewport = False
+        self.metadata = {}
 
     def handle_starttag(self, tag: str, attrs: list) -> None:
         values = dict(attrs)
         self.has_lang |= tag == "html" and bool(values.get("lang"))
         self.has_title |= tag == "title"
         self.has_viewport |= tag == "meta" and values.get("name") == "viewport"
+        if tag == "meta" and (values.get("property") or values.get("name")):
+            self.metadata[values.get("property") or values.get("name")] = values.get("content", "")
         for attribute in ("href", "src"):
             if values.get(attribute):
                 is_asset = tag in {"script", "img"} or (tag == "link" and values.get("rel") in {"stylesheet", "preload", "modulepreload", "icon"})
