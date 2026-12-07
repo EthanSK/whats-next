@@ -1,6 +1,6 @@
 # What’s Next
 
-During a Codex Voice call, ask “what’s next?” and get one pinned chat to finish or unpin.
+During a Codex Voice call, ask “what’s next?” and get the next pinned chat to finish and unpin.
 
 This is Ethan SK’s own skill, published as he uses it. [Website](https://ethansk.github.io/whats-next/)
 
