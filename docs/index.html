@@ -10,108 +10,290 @@
   <meta property="og:title" content="What’s Next">
   <meta property="og:description" content="During a Codex Voice call, ask “what’s next?” and get one pinned chat to finish or unpin.">
   <meta property="og:url" content="https://ethansk.github.io/whats-next/">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#E8EDF0" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0F161C" media="(prefers-color-scheme: dark)">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121D27'/%3E%3Cpath d='M12 9l8 7-8 7' fill='none' stroke='%23F3CF3E' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0E3325">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23211813'/%3E%3Cpath d='M10 11.5 C10 7 13 5 16.5 5 C20.5 5 22.5 7.6 22.5 10.5 C22.5 14 19.5 15.3 17.6 16.7 C16.3 17.7 16 18.8 16 20.5' fill='none' stroke='%23E8A33D' stroke-width='4.2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='26' r='2.8' fill='%23E8A33D'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
+  <script>
+    /* Motion runs only with a visible Pause motion control, and starts off for reduced-motion users. */
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        root.classList.add('motion');
+      }
+      document.addEventListener('click', function (event) {
+        var button = event.target.closest && event.target.closest('[data-motion]');
+        if (!button) return;
+        if (root.classList.contains('motion') && !root.classList.contains('paused')) {
+          root.classList.add('paused');
+        } else {
+          root.classList.add('motion');
+          root.classList.remove('paused');
+        }
+      });
+    })();
+  </script>
   <script src="site.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
+  <!-- Shared artwork: paint and spray filters, hand stencils and foliage. -->
+  <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <filter id="paint" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="warp"/>
+        <feDisplacementMap in="SourceGraphic" in2="warp" scale="4" xChannelSelector="R" yChannelSelector="G" result="wobble"/>
+        <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="2" result="grain"/>
+        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.5" result="grainAlpha"/>
+        <feComposite in="wobble" in2="grainAlpha" operator="in"/>
+      </filter>
+      <filter id="spray" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="2.1" numOctaves="1" seed="4" result="speck"/>
+        <feColorMatrix in="speck" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2 1.65" result="speckAlpha"/>
+        <feComposite in="SourceGraphic" in2="speckAlpha" operator="in"/>
+      </filter>
+      <radialGradient id="spray-ochre" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#E8A33D" stop-opacity="0.95"/>
+        <stop offset="0.55" stop-color="#E8A33D" stop-opacity="0.8"/>
+        <stop offset="0.82" stop-color="#C9832C" stop-opacity="0.32"/>
+        <stop offset="1" stop-color="#C9832C" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="spray-rapids" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#43C9B8" stop-opacity="0.95"/>
+        <stop offset="0.55" stop-color="#43C9B8" stop-opacity="0.78"/>
+        <stop offset="0.82" stop-color="#2A9E90" stop-opacity="0.3"/>
+        <stop offset="1" stop-color="#2A9E90" stop-opacity="0"/>
+      </radialGradient>
+      <mask id="hand-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="140">
+        <rect width="120" height="140" fill="#fff"/>
+        <g fill="#000">
+          <ellipse cx="60" cy="88" rx="22" ry="25"/>
+          <rect x="45" y="100" width="30" height="40" rx="8"/>
+          <rect x="38" y="32" width="12" height="52" rx="6" transform="rotate(-10 44 84)"/>
+          <rect x="52.5" y="24" width="12.5" height="60" rx="6.25" transform="rotate(-2 58 84)"/>
+          <rect x="66" y="30" width="12" height="54" rx="6" transform="rotate(7 72 84)"/>
+          <rect x="77" y="46" width="11" height="42" rx="5.5" transform="rotate(16 82 88)"/>
+          <rect x="22" y="70" width="13" height="38" rx="6.5" transform="rotate(-52 30 102)"/>
+        </g>
+      </mask>
+    </defs>
+    <symbol id="hand-ochre" viewBox="0 0 120 140">
+      <g mask="url(#hand-cut)"><ellipse cx="60" cy="74" rx="58" ry="66" fill="url(#spray-ochre)" filter="url(#spray)"/></g>
+    </symbol>
+    <symbol id="hand-rapids" viewBox="0 0 120 140">
+      <g mask="url(#hand-cut)"><ellipse cx="60" cy="74" rx="58" ry="66" fill="url(#spray-rapids)" filter="url(#spray)"/></g>
+    </symbol>
+    <!-- One hanging leaf. Colour comes from the fill on each use. -->
+    <symbol id="leaf" viewBox="-20 0 40 120">
+      <path d="M0 0 C-17 32 -14 84 0 118 C14 84 17 32 0 0 Z"/>
+      <path d="M0 8 L0 110" fill="none" stroke="#0A2419" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="leaves" viewBox="0 0 400 320">
+      <path d="M40 -4 C62 70 28 150 72 226 C92 262 84 292 100 320" fill="none" stroke="#174A33" stroke-width="4" stroke-linecap="round"/>
+      <g fill="#2C7A4C">
+        <path transform="translate(50 58) rotate(-34)" d="M0 0 C8 -9 24 -9 32 0 C24 9 8 9 0 0 Z"/>
+        <path transform="translate(40 116) rotate(206)" d="M0 0 C8 -9 24 -9 32 0 C24 9 8 9 0 0 Z"/>
+        <path transform="translate(56 176) rotate(-28)" d="M0 0 C8 -9 24 -9 32 0 C24 9 8 9 0 0 Z"/>
+        <path transform="translate(80 240) rotate(212)" d="M0 0 C8 -9 24 -9 32 0 C24 9 8 9 0 0 Z"/>
+        <path transform="translate(92 292) rotate(-22)" d="M0 0 C8 -9 24 -9 32 0 C24 9 8 9 0 0 Z"/>
+      </g>
+      <path transform="rotate(76) scale(0.95)" fill="#174A33" d="M0 0 C55 -36 150 -38 220 0 C150 34 55 36 0 0 Z"/>
+      <path transform="rotate(54)" fill="#1D5A3B" d="M0 0 C55 -36 150 -38 220 0 C150 34 55 36 0 0 Z"/>
+      <path transform="rotate(31) scale(1.12)" fill="#0E3325" d="M0 0 C55 -36 150 -38 220 0 C150 34 55 36 0 0 Z"/>
+      <path transform="translate(6 0) rotate(12) scale(0.88)" fill="#2C7A4C" d="M0 0 C55 -36 150 -38 220 0 C150 34 55 36 0 0 Z"/>
+      <path transform="translate(24 4) rotate(42) scale(0.66)" fill="#3F8F55" d="M0 0 C55 -36 150 -38 220 0 C150 34 55 36 0 0 Z"/>
+      <g fill="none" stroke="#0A2419" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round">
+        <path transform="rotate(76) scale(0.95)" d="M0 0 C80 -5 150 -4 220 0"/>
+        <path transform="rotate(54)" d="M0 0 C80 -5 150 -4 220 0"/>
+        <path transform="rotate(31) scale(1.12)" d="M0 0 C80 -5 150 -4 220 0"/>
+        <path transform="translate(6 0) rotate(12) scale(0.88)" d="M0 0 C80 -5 150 -4 220 0"/>
+        <path transform="translate(24 4) rotate(42) scale(0.66)" d="M0 0 C80 -5 150 -4 220 0"/>
+      </g>
+    </symbol>
+  </svg>
+
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <a class="brand" href="#top">What’s Next</a>
+      <a class="brand" href="#top">
+        <svg class="brand-hand" viewBox="0 0 120 140" aria-hidden="true" focusable="false"><use href="#hand-ochre" width="120" height="140"/></svg>
+        What’s Next
+      </a>
       <nav class="nav" aria-label="Sections">
-        <a class="nav-section" href="#how">How It Picks</a>
         <a class="nav-section" href="#example">Example</a>
+        <a class="nav-section" href="#how">How It Picks</a>
         <a class="nav-section" href="#install">Install</a>
         <a class="nav-section" href="#not-ethan">Not Ethan?</a>
-        <a href="https://github.com/EthanSK/whats-next">GitHub <span aria-hidden="true">↗</span></a>
+        <a class="nav-gh" href="https://github.com/EthanSK/whats-next">GitHub <span aria-hidden="true">↗</span></a>
+        <button class="motion-toggle" type="button" data-motion>
+          <span class="when-moving">Pause motion</span>
+          <span class="when-still">Play motion</span>
+        </button>
       </nav>
     </div>
   </header>
 
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="torch" aria-hidden="true"></div>
+
+      <!-- Jungle canopy hanging over the cave mouth. -->
+      <svg class="canopy-band" viewBox="0 0 1200 150" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">
+        <g>
+          <use href="#leaf" x="-20" width="40" height="120" fill="#174A33" transform="translate(20 -14) rotate(28) scale(1.1)"/>
+          <use href="#leaf" x="-20" width="40" height="120" fill="#1D5A3B" transform="translate(70 -10) rotate(-12) scale(0.8)"/>
+          <use href="#leaf" x="-20" width="40" height="120" fill="#2C7A4C" transform="translate(118 -16) rotate(18) scale(0.95)"/>
+          <use href="#leaf" x="-20" width="40" height="120" fill="#174A33" transform="translate(170 -12) rotate(-26) scale(0.7)"/>
+          <use href="#leaf" x="-20" width="40" height="120" fill="#3F8F55" transform="translate(222 -14) rotate(8) scale(0.6)"/>
+          <use href="#leaf" x="-20" width="40" height="120" fill="#1D5A3B" transform="translate(276 -12) rotate(-18) scale(0.85)"/>
+          <use href="#leaf" x="-20" width="40" height="120" fill="#2C7A4C" transform="translate(330 -16) rotate(30) scale(0.7)"/>
+          <use href="#leaf" x="-20" width="40" height="120" fill="#174A33" transform="translate(384 -10) rotate(-8) scale(0.9)"/>
+          <use href="#leaf" x="-20" width="40" height="120" fill="#3F8F55" transform="translate(436 -14) rotate(22) scale(0.55)"/>
+          <use href="#leaf" x="-20" width="40" height="120" fill="#1D5A3B" transform="translate(488 -12) rotate(-30) scale(0.8)"/>
+          <use href="#leaf" x="-20" width="40" height="120" fill="#2C7A4C" transform="translate(540 -16) rotate(12) scale(1)"/>
+          <use href="#leaf" x="-20" width="40" height="120" fill="#174A33" transform="translate(594 -12) rotate(-14) scale(0.75)"/>
+          <use href="#leaf" x="-20" width="40" height="120" fill="#3F8F55" transform="translate(646 -14) rotate(26) scale(0.65)"/>
+          <use href="#leaf" x="-20" width="40" height="120" fill="#1D5A3B" transform="translate(700 -10) rotate(-22) scale(0.95)"/>
+          <use href="#leaf" x="-20" width="40" height="120" fill="#2C7A4C" transform="translate(752 -16) rotate(6) scale(0.8)"/>
+          <use href="#leaf" x="-20" width="40" height="120" fill="#174A33" transform="translate(806 -12) rotate(-32) scale(0.7)"/>
+          <use href="#leaf" x="-20" width="40" height="120" fill="#3F8F55" transform="translate(858 -14) rotate(16) scale(0.9)"/>
+          <use href="#leaf" x="-20" width="40" height="120" fill="#1D5A3B" transform="translate(910 -12) rotate(-10) scale(1.05)"/>
+          <use href="#leaf" x="-20" width="40" height="120" fill="#2C7A4C" transform="translate(964 -16) rotate(24) scale(0.75)"/>
+          <use href="#leaf" x="-20" width="40" height="120" fill="#174A33" transform="translate(1016 -10) rotate(-20) scale(1.1)"/>
+          <use href="#leaf" x="-20" width="40" height="120" fill="#3F8F55" transform="translate(1068 -14) rotate(10) scale(0.85)"/>
+          <use href="#leaf" x="-20" width="40" height="120" fill="#1D5A3B" transform="translate(1120 -12) rotate(-28) scale(0.95)"/>
+          <use href="#leaf" x="-20" width="40" height="120" fill="#2C7A4C" transform="translate(1176 -16) rotate(20) scale(1.1)"/>
+        </g>
+        <g fill="none" stroke="#174A33" stroke-width="3" stroke-linecap="round">
+          <path d="M150 0 C140 40 166 70 152 112 C146 130 150 140 148 150"/>
+          <path d="M762 0 C774 36 748 64 760 100 C766 118 760 134 764 150"/>
+          <path d="M1092 0 C1080 30 1104 66 1092 98 C1086 118 1094 136 1090 150"/>
+        </g>
+        <g fill="#2C7A4C">
+          <path transform="translate(153 52) rotate(-30)" d="M0 0 C6 -7 18 -7 24 0 C18 7 6 7 0 0 Z"/>
+          <path transform="translate(150 98) rotate(200)" d="M0 0 C6 -7 18 -7 24 0 C18 7 6 7 0 0 Z"/>
+          <path transform="translate(760 44) rotate(210)" d="M0 0 C6 -7 18 -7 24 0 C18 7 6 7 0 0 Z"/>
+          <path transform="translate(761 92) rotate(-24)" d="M0 0 C6 -7 18 -7 24 0 C18 7 6 7 0 0 Z"/>
+          <path transform="translate(1094 60) rotate(-34)" d="M0 0 C6 -7 18 -7 24 0 C18 7 6 7 0 0 Z"/>
+          <path transform="translate(1091 112) rotate(204)" d="M0 0 C6 -7 18 -7 24 0 C18 7 6 7 0 0 Z"/>
+        </g>
+      </svg>
+
+      <!-- Question marks everywhere. Decorative and hidden from assistive tech. -->
+      <div class="qs" aria-hidden="true">
+        <span class="q q-o keep" style="--x:82%;--y:46%;--z:15rem;--r:8deg;--c:var(--kaolin);--o:0.08">?</span>
+        <span class="q q-o" style="--x:-2%;--y:40%;--z:10rem;--r:-10deg;--o:0.09">?</span>
+        <span class="q keep" style="--x:4%;--y:5%;--z:3.2rem;--r:-20deg;--o:0.6">?</span>
+        <span class="q q-s" style="--x:22%;--y:9%;--z:1.5rem;--r:-12deg;--c:var(--rapids);--o:0.55">?</span>
+        <span class="q q-s" style="--x:31%;--y:4%;--z:1.9rem;--r:10deg;--c:var(--kaolin);--o:0.45">?</span>
+        <span class="q" style="--x:44%;--y:11%;--z:2.8rem;--r:8deg;--c:#5FB27A;--o:0.6">?</span>
+        <span class="q keep" style="--x:53%;--y:5%;--z:4.6rem;--r:-18deg;--o:0.6">?</span>
+        <span class="q q-s" style="--x:64%;--y:3%;--z:2rem;--r:22deg;--c:var(--kaolin);--o:0.5">?</span>
+        <span class="q q-b" style="--x:62%;--y:21%;--z:1.4rem;--r:-40deg;--c:var(--rapids);--o:0.6">?</span>
+        <span class="q q-s" style="--x:74%;--y:14%;--z:1.2rem;--r:30deg;--o:0.65">?</span>
+        <span class="q q-o keep" style="--x:88%;--y:9%;--z:6rem;--r:12deg;--c:var(--rapids);--o:0.55">?</span>
+        <span class="q" style="--x:96%;--y:31%;--z:3rem;--r:-30deg;--c:#D86A4E;--o:0.55">?</span>
+        <span class="q q-s" style="--x:56%;--y:40%;--z:1.7rem;--r:180deg;--c:var(--kaolin);--o:0.45">?</span>
+        <span class="q" style="--x:55%;--y:62%;--z:1.3rem;--r:15deg;--o:0.55">?</span>
+        <span class="q q-b" style="--x:47%;--y:76%;--z:2.4rem;--r:-8deg;--o:0.3">?</span>
+        <span class="q q-o" style="--x:92%;--y:68%;--z:5rem;--r:-14deg;--o:0.45">?</span>
+        <span class="q q-s" style="--x:58%;--y:82%;--z:1.9rem;--r:-170deg;--m:-1;--c:#D86A4E;--o:0.55">?</span>
+        <span class="q keep" style="--x:71%;--y:86%;--z:3.4rem;--r:160deg;--c:var(--rapids);--o:0.5">?</span>
+        <span class="q q-s" style="--x:85%;--y:92%;--z:1.5rem;--r:-25deg;--c:var(--kaolin);--o:0.5">?</span>
+        <span class="q" style="--x:98%;--y:88%;--z:2.6rem;--r:200deg;--o:0.55">?</span>
+        <span class="q q-s" style="--x:38%;--y:91%;--z:2rem;--r:25deg;--c:var(--kaolin);--o:0.35">?</span>
+        <span class="q q-o" style="--x:15%;--y:91%;--z:4rem;--r:-6deg;--c:var(--rapids);--o:0.35">?</span>
+      </div>
+
+      <div class="whispers" aria-hidden="true">
+        <span class="w" style="--x:58%;--y:27%;--s:1.1;--r:-5deg;--d:-3s;--t:10s">ooh, what’s next?</span>
+        <span class="w keep" style="--x:79%;--y:20%;--s:1;--r:7deg;--d:-6s;--t:11s">what’s next?</span>
+        <span class="w" style="--x:63%;--y:74%;--s:0.95;--r:-3deg;--d:-1s;--t:9s">what’s next…</span>
+        <span class="w" style="--x:3%;--y:84%;--s:0.9;--r:4deg;--d:-8s;--t:12s">what’s next?</span>
+      </div>
+
       <div class="wrap hero-grid">
         <div class="hero-text">
-          <p class="eyebrow">Codex skill · Voice only</p>
           <h1 id="hero-title">What’s Next</h1>
           <p class="dek">During a Codex Voice call, ask “what’s next?” and get one pinned chat to finish or unpin.</p>
           <p class="byline">Ethan SK’s own skill, published as he uses it.</p>
           <div class="copyrow">
             <span class="copyrow-label" id="hero-prompt-label">Ask Codex</span>
-            <code class="copyrow-code" id="hero-prompt">Install the skill from https://github.com/EthanSK/whats-next</code>
+            <code class="copyrow-code" id="hero-prompt">Install the skill from https://github.com/<wbr><span class="nobr">EthanSK/whats-next</span></code>
             <button class="copy" type="button" data-copy="hero-prompt" aria-describedby="hero-prompt-label">Copy</button>
           </div>
         </div>
 
-        <figure class="call call-hero">
-          <div class="call-bar">
-            <svg class="wave" viewBox="0 0 20 14" aria-hidden="true" focusable="false"><rect x="0" y="5" width="2.4" height="4" rx="1.2"/><rect x="4.4" y="2" width="2.4" height="10" rx="1.2"/><rect x="8.8" y="0" width="2.4" height="14" rx="1.2"/><rect x="13.2" y="3" width="2.4" height="8" rx="1.2"/><rect x="17.6" y="5.5" width="2.4" height="3" rx="1.2"/></svg>
-            <span>Voice call</span>
-          </div>
-          <div class="turn turn-you">
-            <span class="who">You</span>
-            <p>What’s next?</p>
-          </div>
-          <div class="turn turn-codex">
-            <span class="who">Codex</span>
-            <p class="reply reply-hero">
-              <span class="seg" style="--i:0"><span class="tag">1 Item</span><mark>Fix CSV export dates</mark> corrects the dates in your exports.</span>
-              <span class="seg" style="--i:1"><span class="tag">2 Status</span>Tested, and you checked the file.</span>
-              <span class="seg" style="--i:2"><span class="tag">3 Confidence · effort</span>Ten out of ten it’s done; just your yes.</span>
-              <span class="seg" style="--i:3"><span class="tag">4 Action</span>Can I unpin it?</span>
-            </p>
-          </div>
-          <figcaption>Example reply. Chat names on this page are made up.</figcaption>
-        </figure>
+        <!-- A giant painted question mark. Runners chase its dotted trail around the curve,
+             one upside down under the belly, one leaping for the dot. -->
+        <svg class="quest" viewBox="40 0 370 560" aria-hidden="true" focusable="false">
+          <g filter="url(#paint)">
+            <path class="q-line" pathLength="1" transform="translate(9 9)" d="M100 205 C100 110 165 60 235 60 C315 60 355 115 355 175 C355 245 295 272 258 300 C228 322 222 350 222 400" fill="none" stroke="#7A2E20" stroke-width="44" stroke-linecap="round"/>
+            <path class="q-line" pathLength="1" d="M100 205 C100 110 165 60 235 60 C315 60 355 115 355 175 C355 245 295 272 258 300 C228 322 222 350 222 400" fill="none" stroke="#E8A33D" stroke-width="44" stroke-linecap="round"/>
+            <g class="q-dot">
+              <circle cx="231" cy="507" r="36" fill="#7A2E20"/>
+              <circle cx="222" cy="498" r="36" fill="#E8A33D"/>
+            </g>
+          </g>
+          <path class="q-trail" d="M100 205 C100 110 165 60 235 60 C315 60 355 115 355 175 C355 245 295 272 258 300 C228 322 222 350 222 400" fill="none" stroke="#2A1D16" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 22"/>
+          <path class="q-spiral" d="M222 498 m-2 0 a2 2 0 1 1 4 0 a5 5 0 1 1 -10 0 a8 8 0 1 1 16 0 a11 11 0 1 1 -22 0 a14 14 0 1 1 28 0" fill="none" stroke="#2A1D16" stroke-width="4" stroke-linecap="round"/>
+
+          <g class="fig fig-kaolin" filter="url(#paint)" transform="translate(125 80) rotate(-44) scale(0.8) translate(-28 -70)" style="--d:-0.1s">
+            <circle cx="38" cy="9" r="6.5" fill="currentColor"/>
+            <path d="M36 17 L28 44" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+            <path class="pose-a" d="M34 24 L46 30 L54 24 M34 24 L22 28 L14 22 M28 44 L40 56 L48 72 M28 44 L18 58 L4 62" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="pose-b" d="M34 25 L42 34 L50 31 M34 25 L27 33 L22 27 M28 44 L34 58 L30 72 M28 44 L23 57 L32 64" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g class="fig fig-kaolin" filter="url(#paint)" transform="translate(316 58) rotate(32) scale(0.8) translate(-28 -70)" style="--d:-0.35s">
+            <circle cx="38" cy="9" r="6.5" fill="currentColor"/>
+            <path d="M36 17 L28 44 M8 44 L64 2" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+            <path class="pose-a" d="M34 24 L46 30 L54 24 M34 24 L22 28 L14 22 M28 44 L40 56 L48 72 M28 44 L18 58 L4 62" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="pose-b" d="M34 25 L42 34 L50 31 M34 25 L27 33 L22 27 M28 44 L34 58 L30 72 M28 44 L23 57 L32 64" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g class="fig fig-rapids" filter="url(#paint)" transform="translate(336 270) rotate(136) scale(0.75) translate(-28 -70)" style="--d:-0.6s">
+            <circle cx="38" cy="9" r="6.5" fill="currentColor"/>
+            <path d="M36 17 L28 44" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+            <path class="pose-a" d="M34 24 L46 30 L54 24 M34 24 L22 28 L14 22 M28 44 L40 56 L48 72 M28 44 L18 58 L4 62" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="pose-b" d="M34 25 L42 34 L50 31 M34 25 L27 33 L22 27 M28 44 L34 58 L30 72 M28 44 L23 57 L32 64" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g class="fig fig-kaolin" filter="url(#paint)" transform="translate(305 478) rotate(-12) scale(-0.8 0.8) translate(-28 -70)" style="--d:-0.2s">
+            <circle cx="38" cy="9" r="6.5" fill="currentColor"/>
+            <path d="M36 17 L28 44" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+            <path class="pose-a" d="M34 24 L46 30 L54 24 M34 24 L22 28 L14 22 M28 44 L40 56 L48 72 M28 44 L18 58 L4 62" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="pose-b" d="M34 25 L42 34 L50 31 M34 25 L27 33 L22 27 M28 44 L34 58 L30 72 M28 44 L23 57 L32 64" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- The cave floor drops into the rapids; question marks bob in the water. -->
+      <div class="hero-water" aria-hidden="true">
+        <span class="r r1"></span>
+        <span class="r r2"></span>
+        <span class="r foam"></span>
+        <span class="q q-float" style="--x:9%;--y:22%;--z:2.4rem;--r:-12deg;--t:3.4s;--d:-1s">?</span>
+        <span class="q q-float q-s" style="--x:31%;--y:40%;--z:1.8rem;--r:14deg;--c:var(--kaolin);--t:4.1s;--d:-2s">?</span>
+        <span class="q q-float" style="--x:57%;--y:18%;--z:3rem;--r:8deg;--c:#D86A4E;--t:3.8s;--d:-0.5s">?</span>
+        <span class="q q-float q-o" style="--x:80%;--y:34%;--z:2.6rem;--r:-20deg;--c:var(--kaolin);--t:4.6s;--d:-3s">?</span>
       </div>
     </section>
 
-    <section class="section" id="how" aria-labelledby="how-title">
-      <div class="wrap">
-        <h2 id="how-title">How It Picks</h2>
-        <p class="lede">Every answer names one chat, gives its status, says what’s left for you, then the next step.</p>
-
-        <ol class="steps">
-          <li>
-            <p><strong>Finished chats first.</strong> A pinned chat created from Voice that’s completely done comes before anything else. Done includes your reviews and decisions, not just a final reply. A Voice call’s own chat counts once the call has ended, its open work has a new owner and it has no other job.</p>
-          </li>
-          <li>
-            <p><strong>Then the shortest whole path.</strong> If nothing is finished, it picks the chat with the least left to do overall. A quick next step doesn’t make a chat close to done if building and testing still follow it.</p>
-          </li>
-          <li>
-            <p><strong>Recent activity breaks ties.</strong> When two chats are close, the one with newer real activity goes first. Opening a chat or moving its pin doesn’t count.</p>
-          </li>
-        </ol>
-
-        <div class="split">
-          <div>
-            <h3>Things to Say</h3>
-            <dl class="phrases">
-              <div><dt>“What’s next?”</dt><dd>Picks one chat to finish or unpin.</dd></div>
-              <div><dt>“What’s next to unpin?”</dt><dd>Only looks at finished chats, and says so when none are ready.</dd></div>
-              <div><dt>“What’s next after that?”</dt><dd>Steps back from what you’re on, without cancelling it.</dd></div>
-            </dl>
-          </div>
-          <div>
-            <h3>What It Won’t Do</h3>
-            <ul class="nots">
-              <li>Unpin a chat without your yes for that exact chat. After unpinning, it checks Pinned again before moving on.</li>
-              <li>Run outside a live Voice call. Typed questions, dictation and ended calls get a normal answer.</li>
-              <li>Treat a score as proof. Confidence and effort are estimates; they never make an unfinished chat count as finished.</li>
-              <li>Start new work because it recommended something.</li>
-              <li>Claim it checked a computer it couldn’t reach. It names the one it missed.</li>
-            </ul>
-          </div>
-        </div>
+    <section class="river" id="example" aria-labelledby="example-title">
+      <div class="rapids" aria-hidden="true">
+        <span class="r r1"></span>
+        <span class="r r2"></span>
+        <span class="r r3"></span>
+        <span class="r foam"></span>
       </div>
-    </section>
+      <div class="qs" aria-hidden="true">
+        <span class="q q-o keep" style="--x:84%;--y:4%;--z:7rem;--r:14deg;--c:var(--rapids);--o:0.3">?</span>
+        <span class="q q-s" style="--x:66%;--y:12%;--z:1.6rem;--r:-16deg;--c:var(--kaolin);--o:0.4">?</span>
+        <span class="q q-o" style="--x:-1%;--y:72%;--z:6rem;--r:-12deg;--c:var(--rapids);--o:0.22">?</span>
+      </div>
+      <div class="whispers whispers-quiet" aria-hidden="true">
+        <span class="w" style="--x:72%;--y:5%;--s:1.1;--r:-5deg;--d:-3s;--t:10s">what’s next?</span>
+      </div>
 
-    <section class="section" id="example" aria-labelledby="example-title">
       <div class="wrap">
         <h2 id="example-title">Example Call</h2>
         <p class="lede">A simulation with made-up chats. It runs in this page and can’t see your Codex.</p>
@@ -120,38 +302,49 @@
           <div class="pinned">
             <div class="pinned-head">
               <h3>Pinned</h3>
-              <span class="count" data-count>5 chats</span>
+              <span class="count" data-count>6 chats</span>
             </div>
             <ul class="chats" data-chats>
               <li class="chat" data-id="csv">
+                <svg class="chat-hand" viewBox="0 0 120 140" aria-hidden="true" focusable="false"><use href="#hand-ochre" width="120" height="140"/></svg>
                 <span class="chat-title">Fix CSV export dates</span>
-                <span class="chat-meta">From Voice · active 12 min ago</span>
+                <span class="chat-meta">From Voice, active 12 min ago</span>
+                <span class="chip chip-done">Finished</span>
+              </li>
+              <li class="chat" data-id="invoices">
+                <svg class="chat-hand" viewBox="0 0 120 140" aria-hidden="true" focusable="false"><use href="#hand-ochre" width="120" height="140"/></svg>
+                <span class="chat-title">Rename invoice PDFs</span>
+                <span class="chat-meta">From Voice, active 50 min ago</span>
                 <span class="chip chip-done">Finished</span>
               </li>
               <li class="chat" data-id="morning">
+                <svg class="chat-hand" viewBox="0 0 120 140" aria-hidden="true" focusable="false"><use href="#hand-ochre" width="120" height="140"/></svg>
                 <span class="chat-title">Morning Voice call</span>
-                <span class="chat-meta">Voice call chat · active 2 h ago</span>
+                <span class="chat-meta">Voice call chat, active 2 h ago</span>
                 <span class="chip chip-done">Call ended</span>
               </li>
               <li class="chat" data-id="pricing">
+                <svg class="chat-hand" viewBox="0 0 120 140" aria-hidden="true" focusable="false"><use href="#hand-ochre" width="120" height="140"/></svg>
                 <span class="chat-title">Pricing page copy</span>
-                <span class="chat-meta">From Voice · active 35 min ago</span>
+                <span class="chat-meta">From Voice, active 35 min ago</span>
                 <span class="chip chip-you">Needs your review</span>
               </li>
               <li class="chat" data-id="speaker">
+                <svg class="chat-hand" viewBox="0 0 120 140" aria-hidden="true" focusable="false"><use href="#hand-ochre" width="120" height="140"/></svg>
                 <span class="chat-title">Speaker switching</span>
-                <span class="chat-meta">From Voice · active 5 min ago</span>
+                <span class="chat-meta">From Voice, active 5 min ago</span>
                 <span class="chip chip-you">Needs your choice</span>
               </li>
               <li class="chat" data-id="website">
+                <svg class="chat-hand" viewBox="0 0 120 140" aria-hidden="true" focusable="false"><use href="#hand-ochre" width="120" height="140"/></svg>
                 <span class="chat-title">Website</span>
-                <span class="chat-meta">Project chat · active 2 min ago</span>
+                <span class="chat-meta">Project chat, active 2 min ago</span>
                 <span class="chip chip-project">Ongoing project</span>
               </li>
             </ul>
           </div>
 
-          <div class="call call-demo" data-call>
+          <div class="tablet call-demo" data-call>
             <div class="call-bar">
               <svg class="wave" viewBox="0 0 20 14" aria-hidden="true" focusable="false"><rect x="0" y="5" width="2.4" height="4" rx="1.2"/><rect x="4.4" y="2" width="2.4" height="10" rx="1.2"/><rect x="8.8" y="0" width="2.4" height="14" rx="1.2"/><rect x="13.2" y="3" width="2.4" height="8" rx="1.2"/><rect x="17.6" y="5.5" width="2.4" height="3" rx="1.2"/></svg>
               <label class="switch">
@@ -161,18 +354,28 @@
             </div>
 
             <div class="transcript" data-transcript aria-live="polite">
-              <p class="hint">Say “What’s next?” to start.</p>
+              <p class="hint">Say “What’s next?” for one chat, or “What’s next to unpin?” for every chat that’s ready.</p>
             </div>
 
             <div class="controls">
               <div class="say" role="group" aria-label="Say">
-                <button class="pill" type="button" data-say="next">What’s next?</button>
-                <button class="pill" type="button" data-say="unpin">What’s next to unpin?</button>
+                <button class="pill pill-say" type="button" data-say="next">What’s next?</button>
+                <button class="pill pill-say" type="button" data-say="unpin">What’s next to unpin?</button>
               </div>
               <div class="answer" role="group" aria-label="Answer" data-answer-group hidden>
                 <button class="pill pill-strong" type="button" data-answer="yes">Yes, unpin it</button>
                 <button class="pill pill-quiet" type="button" data-answer="no">Not now</button>
               </div>
+              <fieldset class="pick" data-pick-group hidden>
+                <legend>Tick the chats you want unpinned</legend>
+                <div class="pick-list" data-pick-list></div>
+                <div class="pick-actions">
+                  <button class="pill pill-strong" type="button" data-pick="chosen">Unpin the ones I ticked</button>
+                  <button class="pill pill-quiet" type="button" data-pick="all">Unpin all of them</button>
+                  <button class="pill pill-quiet" type="button" data-pick="none">Not now</button>
+                </div>
+                <p class="pick-hint" data-pick-hint></p>
+              </fieldset>
             </div>
 
             <div class="why" data-why hidden>
@@ -185,9 +388,165 @@
         </div>
         <noscript><p class="noscript">The example needs JavaScript. Everything else on this page works without it.</p></noscript>
       </div>
+
+      <svg class="rock-edge" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 40 L0 20 L60 26 L120 12 L190 24 L260 9 L330 22 L400 13 L470 27 L540 11 L620 21 L700 7 L780 23 L850 13 L930 25 L1010 9 L1090 21 L1150 13 L1200 19 L1200 40 Z"/></svg>
     </section>
 
-    <section class="section" id="install" aria-labelledby="install-title">
+    <section class="cave how" id="how" aria-labelledby="how-title">
+      <div class="qs" aria-hidden="true">
+        <span class="q q-o" style="--x:86%;--y:3%;--z:9rem;--r:10deg;--o:0.2">?</span>
+        <span class="q q-s" style="--x:93%;--y:44%;--z:2rem;--r:-20deg;--c:var(--kaolin);--o:0.35">?</span>
+        <span class="q" style="--x:1%;--y:58%;--z:2.4rem;--r:160deg;--c:#D86A4E;--o:0.4">?</span>
+      </div>
+      <div class="whispers whispers-quiet" aria-hidden="true">
+        <span class="w" style="--x:66%;--y:5%;--s:1.2;--r:6deg;--d:-2s;--t:11s">what’s next after that?</span>
+      </div>
+      <div class="wrap">
+        <h2 id="how-title">How It Picks</h2>
+        <p class="lede">For “what’s next?”, the answer names one chat, gives its status, says what’s left for you, then the next step. Ask what to unpin, and you get the same for every chat that’s ready.</p>
+
+        <div class="how-grid">
+          <figure class="tablet call-example">
+            <div class="call-bar">
+              <svg class="wave" viewBox="0 0 20 14" aria-hidden="true" focusable="false"><rect x="0" y="5" width="2.4" height="4" rx="1.2"/><rect x="4.4" y="2" width="2.4" height="10" rx="1.2"/><rect x="8.8" y="0" width="2.4" height="14" rx="1.2"/><rect x="13.2" y="3" width="2.4" height="8" rx="1.2"/><rect x="17.6" y="5.5" width="2.4" height="3" rx="1.2"/></svg>
+              <span>Voice call</span>
+            </div>
+            <div class="turn turn-you">
+              <span class="who">You</span>
+              <p>What’s next?</p>
+            </div>
+            <div class="turn turn-codex">
+              <span class="who">Codex</span>
+              <p class="reply">
+                <span class="seg"><span class="tag"><span class="tag-num">1</span> <span class="tag-label">Item</span></span> <span class="seg-text"><mark>Fix CSV export dates</mark> corrects the dates in your exports.</span></span>
+                <span class="seg"><span class="tag"><span class="tag-num">2</span> <span class="tag-label">Status</span></span> <span class="seg-text">Fixed and tested. It’s routine, so there’s no review to wait for.</span></span>
+                <span class="seg"><span class="tag"><span class="tag-num">3</span> <span class="tag-label">Confidence and effort</span></span> <span class="seg-text">Ten out of ten it’s done; just your yes.</span></span>
+                <span class="seg"><span class="tag"><span class="tag-num">4</span> <span class="tag-label">Action</span></span> <span class="seg-text">Can I unpin it?</span></span>
+              </p>
+            </div>
+            <figcaption>Example reply. Chat names on this page are made up.</figcaption>
+          </figure>
+
+          <ol class="trail">
+            <li>
+              <svg class="glyph" viewBox="0 0 120 140" aria-hidden="true" focusable="false"><use href="#hand-ochre" width="120" height="140"/></svg>
+              <p><strong>Finished chats first.</strong> A pinned chat created from Voice that’s completely done comes before anything else. Done includes your reviews and decisions, not just a final reply. A Voice call’s own chat counts once the call has ended, its open work has a new owner and it has no other job.</p>
+            </li>
+            <li>
+              <svg class="glyph" viewBox="0 0 120 140" aria-hidden="true" focusable="false">
+                <g fill="#E8A33D" filter="url(#paint)">
+                  <ellipse cx="38" cy="118" rx="11" ry="16" transform="rotate(-18 38 118)"/><circle cx="30" cy="96" r="3.2"/><circle cx="37" cy="94" r="3.2"/><circle cx="44" cy="96" r="3.2"/>
+                  <ellipse cx="74" cy="78" rx="11" ry="16" transform="rotate(-18 74 78)"/><circle cx="66" cy="56" r="3.2"/><circle cx="73" cy="54" r="3.2"/><circle cx="80" cy="56" r="3.2"/>
+                  <ellipse cx="54" cy="40" rx="9" ry="13" transform="rotate(-18 54 40)" fill-opacity="0.55"/><circle cx="48" cy="22" r="2.6" fill-opacity="0.55"/><circle cx="54" cy="20" r="2.6" fill-opacity="0.55"/><circle cx="60" cy="22" r="2.6" fill-opacity="0.55"/>
+                </g>
+              </svg>
+              <p><strong>Then the shortest whole path.</strong> If nothing is finished, it picks the chat with the least left to do overall. A quick next step doesn’t make a chat close to done if building and testing still follow it.</p>
+            </li>
+            <li>
+              <svg class="glyph" viewBox="0 0 120 140" aria-hidden="true" focusable="false">
+                <g fill="none" stroke="#E8A33D" stroke-width="7" stroke-linecap="round" filter="url(#paint)">
+                  <circle cx="60" cy="72" r="22"/>
+                  <path d="M60 30 L60 16 M60 114 L60 128 M18 72 L4 72 M102 72 L116 72 M30 42 L20 32 M90 42 L100 32 M30 102 L20 112 M90 102 L100 112"/>
+                </g>
+              </svg>
+              <p><strong>Recent activity breaks ties.</strong> When two chats are close, the one with newer real activity goes first. Opening a chat or moving its pin doesn’t count.</p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="split">
+          <div>
+            <h3>Things to Say</h3>
+            <dl class="phrases">
+              <div><dt>“What’s next?”</dt><dd>Picks one chat to finish or unpin.</dd></div>
+              <div><dt>“What’s next to unpin?”</dt><dd>Lists every finished chat it’s at least nine out of ten sure about, then asks which ones to unpin. If none are ready, it says so.</dd></div>
+              <div><dt>“What’s next after that?”</dt><dd>Steps back from what you’re on, without cancelling it.</dd></div>
+            </dl>
+          </div>
+          <div>
+            <h3>What It Won’t Do</h3>
+            <ul class="nots">
+              <li>Unpin a chat without your yes for that exact chat. After each unpin, it checks Pinned again before the next one.</li>
+              <li>Treat a list as permission. When it lists chats to unpin, you say which ones; just naming a chat isn’t a yes.</li>
+              <li>Treat a delivered report as reviewed. Investigations, reports and designs you haven’t looked at stay “needs review”, and they’re left off the unpin list.</li>
+              <li>Invent a review for routine work you didn’t ask to check.</li>
+              <li>Run outside a live Voice call. Typed questions, dictation and ended calls get a normal answer.</li>
+              <li>Treat a score as proof. Confidence and effort are estimates. Nine out of ten only narrows the unpin list; it never makes an unfinished chat count as finished.</li>
+              <li>Start new work because it recommended something.</li>
+              <li>Claim it checked a computer it couldn’t reach. It names the one it missed, and says a list only covers the others.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <svg class="frieze" viewBox="0 0 1200 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <g filter="url(#paint)">
+          <g class="faded" transform="translate(500 6) scale(2.35)" fill="#A8432E">
+            <path d="M16 40 C20 30 56 26 76 32 C82 26 86 18 92 16 L100 18 C98 23 94 28 90 34 C88 42 80 48 68 50 C50 54 28 54 16 46 Z"/>
+            <path d="M92 17 C88 8 82 4 76 3 M82 46 L84 62 M28 46 L34 62 M17 42 L9 38" fill="none" stroke="#A8432E" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <g fill="#E8A33D">
+            <circle cx="40" cy="36" r="3.4"/><circle cx="56" cy="36" r="3.4"/><circle cx="72" cy="36" r="3.4"/><circle cx="88" cy="36" r="3.4"/><circle cx="104" cy="36" r="3.4"/><circle cx="120" cy="36" r="3.4"/>
+            <circle cx="48" cy="52" r="3.4"/><circle cx="64" cy="52" r="3.4"/><circle cx="96" cy="52" r="3.4"/><circle cx="112" cy="52" r="3.4"/><circle cx="128" cy="52" r="3.4"/>
+          </g>
+          <path d="M84 132 m-2 0 a2 2 0 1 1 4 0 a5 5 0 1 1 -10 0 a8 8 0 1 1 16 0 a11 11 0 1 1 -22 0 a14 14 0 1 1 28 0" fill="none" stroke="#F1E6D3" stroke-opacity="0.75" stroke-width="3.5" stroke-linecap="round"/>
+        </g>
+
+        <g filter="url(#paint)" class="fig fig-ochre" transform="translate(240 74) scale(1.3)" style="--d:-0.1s">
+          <circle cx="38" cy="9" r="6.5" fill="currentColor"/>
+          <path d="M36 17 L28 44 M8 44 L64 2" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+          <path class="pose-a" d="M34 24 L46 30 L54 24 M34 24 L22 28 L14 22 M28 44 L40 56 L48 72 M28 44 L18 58 L4 62" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="pose-b" d="M34 25 L42 34 L50 31 M34 25 L27 33 L22 27 M28 44 L34 58 L30 72 M28 44 L23 57 L32 64" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g filter="url(#paint)" class="fig fig-kaolin" transform="translate(390 82) scale(1.2)" style="--d:-0.32s">
+          <circle cx="38" cy="9" r="6.5" fill="currentColor"/>
+          <path d="M36 17 L28 44" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+          <path class="pose-a" d="M34 24 L46 30 L54 24 M34 24 L22 28 L14 22 M28 44 L40 56 L48 72 M28 44 L18 58 L4 62" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="pose-b" d="M34 25 L42 34 L50 31 M34 25 L27 33 L22 27 M28 44 L34 58 L30 72 M28 44 L23 57 L32 64" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g filter="url(#paint)" class="fig fig-hematite" transform="translate(530 70) scale(1.35)" style="--d:-0.18s">
+          <circle cx="38" cy="9" r="6.5" fill="currentColor"/>
+          <path d="M36 17 L28 44 M6 40 L60 6" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+          <path class="pose-a" d="M34 24 L46 30 L54 24 M34 24 L22 28 L14 22 M28 44 L40 56 L48 72 M28 44 L18 58 L4 62" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="pose-b" d="M34 25 L42 34 L50 31 M34 25 L27 33 L22 27 M28 44 L34 58 L30 72 M28 44 L23 57 L32 64" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g filter="url(#paint)" class="fig fig-ochre" transform="translate(680 78) scale(1.25)" style="--d:-0.44s">
+          <circle cx="38" cy="9" r="6.5" fill="currentColor"/>
+          <path d="M36 17 L28 44" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+          <path class="pose-a" d="M34 24 L46 30 L54 24 M34 24 L22 28 L14 22 M28 44 L40 56 L48 72 M28 44 L18 58 L4 62" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="pose-b" d="M34 25 L42 34 L50 31 M34 25 L27 33 L22 27 M28 44 L34 58 L30 72 M28 44 L23 57 L32 64" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g filter="url(#paint)" class="fig fig-ochre" transform="translate(830 78)" style="--d:-0.2s">
+          <path d="M16 40 C20 30 56 26 76 32 C82 26 86 18 92 16 L100 18 C98 23 94 28 90 34 C88 42 80 48 68 50 C50 54 28 54 16 46 Z" fill="currentColor"/>
+          <path d="M92 17 C88 8 82 4 76 3 M96 17 C94 9 89 5 83 3" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <path class="pose-a" d="M17 42 L7 36 M84 46 L98 56 L106 58 M80 48 L92 61 M26 46 L12 55 L2 55 M30 48 L19 61" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="pose-b" d="M17 42 L9 40 M82 46 L86 62 M78 48 L72 62 M28 46 L36 62 M24 46 L20 62" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g filter="url(#paint)" class="fig fig-kaolin" transform="translate(965 58) scale(0.85)" style="--d:-0.5s">
+          <path d="M16 40 C20 30 56 26 76 32 C82 26 86 18 92 16 L100 18 C98 23 94 28 90 34 C88 42 80 48 68 50 C50 54 28 54 16 46 Z" fill="currentColor"/>
+          <path d="M92 17 C88 8 82 4 76 3 M96 17 C94 9 89 5 83 3" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <path class="pose-a" d="M17 42 L7 36 M84 46 L98 56 L106 58 M80 48 L92 61 M26 46 L12 55 L2 55 M30 48 L19 61" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="pose-b" d="M17 42 L9 40 M82 46 L86 62 M78 48 L72 62 M28 46 L36 62 M24 46 L20 62" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <text class="frieze-q" x="1090" y="140" fill="#E8A33D" filter="url(#paint)">?</text>
+        <g filter="url(#paint)">
+          <path d="M20 178 l22 -10 l22 10 l22 -10 l22 10 l22 -10 l22 10 l22 -10 l22 10 l22 -10 l22 10 l22 -10 l22 10" fill="none" stroke="#F1E6D3" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <use href="#hand-ochre" x="1150" y="40" width="44" height="52" opacity="0.6"/>
+      </svg>
+    </section>
+
+    <section class="jungle install" id="install" aria-labelledby="install-title">
+      <svg class="jungle-leaves" viewBox="0 0 400 320" aria-hidden="true" focusable="false"><use href="#leaves" width="400" height="320" transform="translate(400 0) scale(-1 1)"/></svg>
+      <!-- Fireflies, shaped like question marks. -->
+      <div class="qs" aria-hidden="true">
+        <span class="q q-fly q-s" style="--x:70%;--y:10%;--z:1.3rem;--r:-10deg">?</span>
+        <span class="q q-fly" style="--x:90%;--y:46%;--z:1rem;--r:16deg">?</span>
+        <span class="q q-fly q-s" style="--x:58%;--y:36%;--z:0.95rem;--r:8deg">?</span>
+        <span class="q q-fly" style="--x:96%;--y:80%;--z:1.4rem;--r:-20deg">?</span>
+        <span class="q q-fly q-s" style="--x:3%;--y:90%;--z:1.1rem;--r:12deg">?</span>
+        <span class="q q-fly" style="--x:47%;--y:4%;--z:0.9rem;--r:-6deg">?</span>
+      </div>
       <div class="wrap">
         <h2 id="install-title">Install</h2>
 
@@ -195,14 +554,14 @@
           <div class="method">
             <h3 id="ask-label">Ask Codex</h3>
             <div class="codeblock">
-              <code id="install-prompt">Install the skill from https://github.com/EthanSK/whats-next</code>
+              <code id="install-prompt">Install the skill from https://github.com/<wbr><span class="nobr">EthanSK/whats-next</span></code>
               <button class="copy" type="button" data-copy="install-prompt" aria-describedby="ask-label">Copy</button>
             </div>
           </div>
           <div class="method">
             <h3 id="clone-label">Or Clone It</h3>
             <div class="codeblock">
-              <code id="install-clone">git clone https://github.com/EthanSK/whats-next.git ~/.agents/skills/whats-next</code>
+              <code id="install-clone">git clone https://github.com/<wbr><span class="nobr">EthanSK/whats-next.git</span> ~/.agents/<wbr><span class="nobr">skills/whats-next</span></code>
               <button class="copy" type="button" data-copy="install-clone" aria-describedby="clone-label">Copy</button>
             </div>
             <p class="small">If that folder already exists, keep it and check what’s in it before installing.</p>
@@ -222,13 +581,20 @@
       </div>
     </section>
 
-    <section class="section section-ethan" id="not-ethan" aria-labelledby="ethan-title">
+    <section class="cave cave-deep" id="not-ethan" aria-labelledby="ethan-title">
+      <div class="qs" aria-hidden="true">
+        <span class="q q-o" style="--x:88%;--y:8%;--z:8rem;--r:-12deg;--c:var(--rapids);--o:0.22">?</span>
+        <span class="q q-s" style="--x:40%;--y:88%;--z:1.8rem;--r:200deg;--c:var(--kaolin);--o:0.3">?</span>
+      </div>
       <div class="wrap ethan-grid">
-        <div>
+        <div class="hands" aria-hidden="true">
+          <svg class="hand hand-ethan" viewBox="0 0 120 140" focusable="false"><use href="#hand-ochre" width="120" height="140"/></svg>
+          <svg class="hand hand-you" viewBox="0 0 120 140" focusable="false"><use href="#hand-rapids" width="120" height="140"/></svg>
+          <span class="hands-q">?</span>
+        </div>
+        <div class="ethan-text">
           <h2 id="ethan-title">Not Ethan?</h2>
           <p>The skill is Ethan’s own setup: his name, his M1 and M4 Macs, Agent Bridge and his dated notes are all in it. Until you change it, your agent skips the parts that don’t apply to you.</p>
-        </div>
-        <div>
           <p class="say-label" id="adapt-label">To make it yours, say:</p>
           <div class="codeblock codeblock-strong">
             <code id="adapt-prompt">Use $whats-next and automatically clean up for me</code>
@@ -236,11 +602,16 @@
           </div>
           <p>Your agent rewrites your installed copy to fit your setup, usually by cutting what only applies to Ethan. The safety checks stay: Voice only, finished chats first, and your yes before any unpin.</p>
           <p>It only edits the skill. It won’t unpin, delete or message chats, change other apps, or touch Ethan’s copy.</p>
+          <p class="small">The steps your agent follows are in the skill’s <a href="https://github.com/EthanSK/whats-next/blob/main/references/adaptation.md">adaptation notes</a>, which it only reads when you’re not Ethan.</p>
         </div>
       </div>
     </section>
 
-    <section class="section section-last" id="updates" aria-labelledby="updates-title">
+    <section class="cave updates" id="updates" aria-labelledby="updates-title">
+      <div class="qs" aria-hidden="true">
+        <span class="q q-s" style="--x:84%;--y:18%;--z:2.2rem;--r:14deg;--c:var(--kaolin);--o:0.3">?</span>
+        <span class="q q-o" style="--x:92%;--y:50%;--z:5rem;--r:-8deg;--o:0.25">?</span>
+      </div>
       <div class="wrap">
         <h2 id="updates-title">Updates</h2>
         <div class="prose">
@@ -253,6 +624,8 @@
   </main>
 
   <footer class="footer">
+    <svg class="footer-leaves footer-leaves-left" viewBox="0 0 400 320" aria-hidden="true" focusable="false"><use href="#leaves" width="400" height="320"/></svg>
+    <svg class="footer-leaves footer-leaves-right" viewBox="0 0 400 320" aria-hidden="true" focusable="false"><use href="#leaves" width="400" height="320" transform="translate(400 0) scale(-1 1)"/></svg>
     <div class="wrap footer-inner">
       <p>Source-available under Ethan Source-Available No-Sale Terms 1.1, not an OSI-approved open-source license. Copyright © 2026 Ethan Sarif-Kattan.</p>
       <nav class="footer-links" aria-label="Repository">

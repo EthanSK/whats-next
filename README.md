@@ -6,25 +6,31 @@ This is Ethan SK’s own skill, published as he uses it. [Website](https://ethan
 
 > **You:** What’s next?
 >
-> **Codex:** Fix CSV export dates corrects the dates in your exports. Tested, and you checked the file. Ten out of ten it’s done; just your yes. Can I unpin it?
+> **Codex:** Fix CSV export dates corrects the dates in your exports. Fixed and tested. It’s routine, so there’s no review to wait for. Ten out of ten it’s done; just your yes. Can I unpin it?
 
-_Example reply. The chat is made up._
+_Example reply. The chats here are made up._
 
-Every answer names one chat, gives its status, says what’s left for you, then the next step. For a finished chat, it also says how sure it is, then asks before unpinning.
+For “what’s next?”, the answer names one chat, gives its status, says what’s left for you, then the next step. For a finished chat, it also says how sure it is, then asks before unpinning.
 
 ## How It Picks
 
-1. **Finished chats first.** A pinned chat created from Voice that’s completely done comes before anything else. Done includes your reviews and decisions, not just a final reply. A Voice call’s own chat counts once the call has ended, its open work has a new owner and it has no other job.
+1. **Finished chats first.** A pinned chat created from Voice that’s completely done comes before anything else. Done includes your reviews and decisions, not just a final reply. A report, investigation or design you haven’t read stays “needs review”, however good the work is. Routine work you didn’t ask to check doesn’t wait on a review. A Voice call’s own chat counts once the call has ended, its open work has a new owner and it has no other job.
 2. **Then the shortest whole path.** If nothing is finished, it picks the chat with the least left to do overall. A quick next step doesn’t make a chat close to done if building and testing still follow it.
 3. **Recent activity breaks ties.** When two chats are close, the one with newer real activity goes first. Opening a chat or moving its pin doesn’t count.
 
 What you can say during a call:
 
 - “What’s next?” picks one chat to finish or unpin.
-- “What’s next to unpin?” only looks at finished chats, and says so when none are ready.
+- “What’s next to unpin?” lists every finished chat it’s at least nine out of ten sure about, then asks which ones to unpin. If none are ready, it says so.
 - “What’s next after that?” steps back from what you’re on, without cancelling it.
 
-It never unpins a chat just because you asked what’s next. It asks about that exact chat, unpins it after your yes, then checks Pinned again before moving on. Confidence and effort are estimates; they never make an unfinished chat count as finished. Typed questions, dictation and ended calls get a normal answer, because the skill only runs during a live Voice call.
+> **You:** What’s next to unpin?
+>
+> **Codex:** Three chats are ready to unpin. Fix CSV export dates: fixed and tested, and it’s routine, so there’s nothing to review. Ten out of ten; just your yes. Rename invoice PDFs: all 48 renamed and spot-checked. Nine out of ten; just your yes. Morning Voice call: the call ended, and Speaker switching took over its open task. Ten out of ten; just your yes. Which ones should I unpin?
+
+The list is only a suggestion. You say exactly which chats to unpin, any of them or all of them; just naming a chat isn’t a yes. It rechecks each one right before unpinning it, then checks Pinned again before the next. Chats below nine out of ten are left off rather than padding the list, and the score never makes an unfinished chat count as finished. If it couldn’t reach one of your computers, it says which one and that the list only covers the others.
+
+It never unpins a chat just because you asked what’s next. Typed questions, dictation and ended calls get a normal answer, because the skill only runs during a live Voice call.
 
 ## Install
 
@@ -53,6 +59,8 @@ Use $whats-next and automatically clean up for me
 ```
 
 Your agent rewrites your installed copy to fit your setup, usually by cutting what only applies to Ethan. The safety checks stay: Voice only, finished chats first, and your yes before any unpin. It only edits the skill. It won’t unpin, delete or message chats, change other apps, or touch Ethan’s copy.
+
+The steps it follows are in the [adaptation instructions](references/adaptation.md). The skill only reads them when you’re not Ethan.
 
 ## What It Needs
 

@@ -5,75 +5,114 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page Not Found · What’s Next</title>
   <meta name="robots" content="noindex">
-  <meta name="color-scheme" content="light dark">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121D27'/%3E%3Cpath d='M12 9l8 7-8 7' fill='none' stroke='%23F3CF3E' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#211813">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23211813'/%3E%3Cpath d='M10 11.5 C10 7 13 5 16.5 5 C20.5 5 22.5 7.6 22.5 10.5 C22.5 14 19.5 15.3 17.6 16.7 C16.3 17.7 16 18.8 16 20.5' fill='none' stroke='%23E8A33D' stroke-width='4.2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='26' r='2.8' fill='%23E8A33D'/%3E%3C/svg%3E">
   <style>
     /* Self-contained: GitHub Pages serves this file at any missing path, where relative assets would not resolve. */
-    :root {
-      --fog: #E8EDF0;
-      --ink: #121D27;
-      --graphite: #52606B;
-      --marker: #F3CF3E;
-      --focus: #5B3FB5;
-      color-scheme: light dark;
+    @font-face {
+      font-family: "Trail Display";
+      src: local("Futura-CondensedExtraBold"), local("Futura Condensed ExtraBold"),
+           local("AvenirNextCondensed-Heavy"), local("Avenir Next Condensed Heavy"),
+           local("Bahnschrift Bold Condensed");
+      font-weight: 800;
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --fog: #0F161C;
-        --ink: #E6ECEF;
-        --graphite: #9AA8B2;
-        --marker: #EAC53A;
-        --focus: #B6A3F5;
-      }
+    :root {
+      --wall: #211813;
+      --kaolin: #F1E6D3;
+      --ochre: #E8A33D;
+      --rapids: #43C9B8;
+      --focus: #8BE8DA;
+      color-scheme: dark;
     }
     * { box-sizing: border-box; }
     body {
+      position: relative;
+      overflow: hidden;
       margin: 0;
       min-height: 100vh;
       display: grid;
       place-items: center;
       padding: 2rem 1.25rem;
-      background: var(--fog);
-      color: var(--ink);
-      font: 400 1.0625rem/1.6 "Charter", "Iowan Old Style", "Sitka Text", "Cambria", Georgia, serif;
+      background:
+        radial-gradient(circle at 75% 30%, rgba(232, 163, 61, 0.22), rgba(232, 163, 61, 0) 55%),
+        linear-gradient(180deg, #0E3325 0, #2A1D16 14rem, var(--wall) 100%);
+      color: var(--kaolin);
+      font: 400 1.125rem/1.6 "Iowan Old Style", Charter, "Sitka Text", "Palatino Linotype", Georgia, serif;
     }
-    main { max-width: 32rem; }
-    .eyebrow {
-      margin: 0 0 1rem;
-      font: 600 0.75rem/1.2 ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--graphite);
+    main {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: 1.5rem 2.5rem;
+      max-width: 44rem;
+    }
+    .big {
+      color: var(--ochre);
+      font: 800 clamp(8rem, 26vw, 15rem)/0.8 "Trail Display", "Bahnschrift", "Arial Narrow", Impact, sans-serif;
+      font-stretch: condensed;
+      text-shadow: 0.05em 0.05em 0 #6E2A1D;
+      transform: rotate(-8deg);
     }
     h1 {
       margin: 0 0 1rem;
-      font: 700 clamp(2.6rem, 9vw, 4rem)/0.95 "Avenir Next Condensed", "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif;
+      color: var(--ochre);
+      font: 800 clamp(2.8rem, 9vw, 4.5rem)/0.9 "Trail Display", "Bahnschrift", "Arial Narrow", Impact, sans-serif;
       font-stretch: condensed;
+      transform: rotate(-2deg);
+      transform-origin: 0 100%;
     }
     p { margin: 0; }
     .home {
       display: inline-block;
       margin-top: 1.75rem;
-      padding: 0.6rem 1.05rem;
+      padding: 0.7rem 1.2rem;
       border-radius: 999px;
-      background: var(--marker);
-      color: #121D27;
-      font-weight: 600;
+      background: var(--ochre);
+      color: var(--wall);
+      font: 600 1rem/1.2 Futura, "Avenir Next", "Segoe UI", system-ui, sans-serif;
       text-decoration: none;
     }
-    .home:hover { text-decoration: underline; }
+    .home:hover { background: #F2B65A; }
     :focus-visible {
       outline: 3px solid var(--focus);
       outline-offset: 3px;
     }
+    .qs {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .q {
+      position: absolute;
+      font: 800 2rem/1 "Trail Display", "Bahnschrift", "Arial Narrow", Impact, sans-serif;
+      opacity: 0.45;
+    }
+    .q-s { font: italic 400 2rem/1 Georgia, serif; }
+    @media (max-width: 520px) {
+      main { grid-template-columns: minmax(0, 1fr); }
+    }
   </style>
 </head>
 <body>
+  <div class="qs" aria-hidden="true">
+    <span class="q" style="left:6%;top:10%;font-size:3rem;color:#E8A33D;transform:rotate(-18deg)">?</span>
+    <span class="q q-s" style="left:70%;top:8%;font-size:1.6rem;color:#F1E6D3;transform:rotate(12deg)">?</span>
+    <span class="q" style="left:88%;top:40%;font-size:4rem;color:#43C9B8;transform:rotate(20deg)">?</span>
+    <span class="q q-s" style="left:12%;top:78%;font-size:2.4rem;color:#F1E6D3;transform:rotate(190deg)">?</span>
+    <span class="q" style="left:52%;top:86%;font-size:1.8rem;color:#D86A4E;transform:rotate(-30deg)">?</span>
+    <span class="q q-s" style="left:30%;top:20%;font-size:1.3rem;color:#43C9B8;transform:rotate(8deg)">?</span>
+  </div>
   <main>
-    <p class="eyebrow">What’s Next</p>
-    <h1>Page Not Found</h1>
-    <p>The page you’re looking for doesn’t exist.</p>
-    <a class="home" href="/whats-next/">Home page</a>
+    <span class="big" aria-hidden="true">?</span>
+    <div>
+      <h1>Page Not Found</h1>
+      <p>The page you’re looking for doesn’t exist.</p>
+      <a class="home" href="/whats-next/">Home page</a>
+    </div>
   </main>
 </body>
 </html>
