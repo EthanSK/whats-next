@@ -78,7 +78,7 @@ The steps it follows are in the [adaptation instructions](references/adaptation.
 
 It’s a set of instructions for your agent. It isn’t an app, an MCP server, a Voice engine or a bridge, and it can’t add tools your Codex doesn’t have. The [skill](SKILL.md) and its [host integration](references/host-integration.md) reference have the full rules.
 
-Ethan uses What’s Next with a companion, Voice Mode Skill. It sets his conversation preferences for a call: quick answers, repeats, interruptions and an explicit sign-off. It isn’t a Voice engine, and it’s optional, because the Voice checks What’s Next relies on are bundled in. Voice Mode Skill isn’t public yet.
+Ethan uses What’s Next with a companion, [Voice Mode Skill](https://ethansk.github.io/voice-mode-skill/). It sets his conversation preferences for a call: quick answers, repeats, interruptions and an explicit sign-off. It isn’t a Voice engine, and it’s optional, because the Voice checks What’s Next relies on are bundled in.
 
 ## Updates
 
