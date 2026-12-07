@@ -21,7 +21,7 @@ Whenever this skill is used, tell Ethan in commentary before taking any skill-di
 
 ## Voice-only activation
 
-User-requested — 2026-12-05: “rename it to what's next” and “it's only in voice mode”. Apply this workflow only when current platform state or a current live-call handoff establishes an active Voice conversation, following [Live Voice's activation boundary](references/host-integration.md#activation-boundary). A Voice title, old transcript, dictation, or an active work-chat turn alone is insufficient. For an ordinary text question or an ended call, answer normally without activating this Voice-only workflow. An explicitly assigned work chat may carry out the scoped check on behalf of a verified current Voice call.
+User-requested — 2026-12-05: “rename it to what's next” and “it's only in voice mode”. Apply this workflow only when current platform state or a current live-call handoff establishes an active Voice conversation, following [Voice Mode Skill’s activation boundary](references/host-integration.md#activation-boundary). A Voice title, old transcript, dictation, or an active work-chat turn alone is insufficient. For an ordinary text question or an ended call, answer normally without activating this Voice-only workflow. An explicitly assigned work chat may carry out the scoped check on behalf of a verified current Voice call.
 
 <a id="most-recent-first"></a>
 ## Easiest first, recent activity second

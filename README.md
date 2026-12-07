@@ -6,17 +6,17 @@ This is Ethan SK’s own skill, published as he uses it. [Website](https://ethan
 
 > **You:** What’s next?
 >
-> **Codex:** Fix CSV export dates corrects the dates in your exports. Fixed and tested. It’s routine, so there’s no review to wait for. Ten out of ten it’s done; just your yes. Can I unpin it?
+> **Codex:** Salmon dinner talked you through cooking tonight’s salmon. Cooked, and your verdict’s saved with tonight’s settings. There’s nothing for you to review. Nine out of ten it’s done; just your yes. Can I unpin it?
 
-_Example reply. The chats here are made up._
+_Adapted from one of Ethan’s calls. He said yes, and the chat was unpinned._
 
 For “what’s next?”, the answer names one chat, gives its status, says what’s left for you, then the next step. For a finished chat, it also says how sure it is, then asks before unpinning.
 
 ## How It Picks
 
-1. **Finished chats first.** A pinned chat created from Voice that’s completely done comes before anything else. Done includes your reviews and decisions, not just a final reply. A report, investigation or design you haven’t read stays “needs review”, however good the work is. Routine work you didn’t ask to check doesn’t wait on a review. A Voice call’s own chat counts once the call has ended, its open work has a new owner and it has no other job.
-2. **Then the shortest whole path.** If nothing is finished, it picks the chat with the least left to do overall. A quick next step doesn’t make a chat close to done if building and testing still follow it.
-3. **Recent activity breaks ties.** When two chats are close, the one with newer real activity goes first. Opening a chat or moving its pin doesn’t count.
+1. **Finished chats first.** A pinned chat created from Voice that’s completely done comes before anything else. Done includes your reviews and decisions, not just a final reply. A report, investigation or design you haven’t read stays “needs review”, however good the work is. Routine work you didn’t ask to check doesn’t wait on a review. A Voice call’s own chat counts once the call has ended, its open work has a new owner and it has no other job. In Ethan’s calls, Salmon dinner and his bug report came off after his yes. The What’s Next website was published and tested, but it stayed “needs review” because he hadn’t looked at it yet.
+2. **Then the shortest whole path.** If nothing is finished, it picks the chat with the least left to do overall. A quick next step doesn’t make a chat close to done if building and testing still follow it. Codex once offered Ethan’s kitchen speaker replacement next, because his only effort was one choice. He corrected it: he wanted “the easiest to unpin, not the easiest to do”. Ordering and setting up a speaker still follow the pick.
+3. **Recent activity breaks ties.** When two chats are close, the one with newer real activity goes first. Opening a chat or moving its pin doesn’t count. In the website’s example call, Salmon dinner goes before the bug report only because its simulated activity is newer; both need just a yes.
 
 What you can say during a call:
 
@@ -26,7 +26,13 @@ What you can say during a call:
 
 > **You:** What’s next to unpin?
 >
-> **Codex:** Three chats are ready to unpin. Fix CSV export dates: fixed and tested, and it’s routine, so there’s nothing to review. Ten out of ten; just your yes. Rename invoice PDFs: all 48 renamed and spot-checked. Nine out of ten; just your yes. Morning Voice call: the call ended, and Speaker switching took over its open task. Ten out of ten; just your yes. Which ones should I unpin?
+> **Codex:** Three chats are ready to unpin. Salmon dinner: cooked, and your verdict’s saved with tonight’s settings. Nine out of ten; just your yes. Floating controls bug report: submitted, with nothing else to do, and it’s routine, so there’s nothing to review. Nine out of ten; just your yes. Voice handoff call: the call ended, and its work moved to another chat. It’s on your other Mac. Nine out of ten; just your yes. Which ones should I unpin?
+>
+> **You:** Voice handoff call.
+>
+> **Codex:** Saying a chat’s name isn’t a yes, so nothing’s changed. Which ones should I unpin?
+
+_A simulated list built from Ethan’s calls. He approved each of these chats on its own, and once answered a list by saying just a name, which Codex didn’t take as a yes._
 
 The list is only a suggestion. You say exactly which chats to unpin, any of them or all of them; just naming a chat isn’t a yes. It rechecks each one right before unpinning it, then checks Pinned again before the next. Chats below nine out of ten are left off rather than padding the list, and the score never makes an unfinished chat count as finished. If it couldn’t reach one of your computers, it says which one and that the list only covers the others.
 
@@ -71,6 +77,8 @@ The steps it follows are in the [adaptation instructions](references/adaptation.
 - Git, if you install and update with Git.
 
 It’s a set of instructions for your agent. It isn’t an app, an MCP server, a Voice engine or a bridge, and it can’t add tools your Codex doesn’t have. The [skill](SKILL.md) and its [host integration](references/host-integration.md) reference have the full rules.
+
+Ethan uses What’s Next with a companion, Voice Mode Skill. It sets his conversation preferences for a call: quick answers, repeats, interruptions and an explicit sign-off. It isn’t a Voice engine, and it’s optional, because the Voice checks What’s Next relies on are bundled in. Voice Mode Skill isn’t public yet.
 
 ## Updates
 

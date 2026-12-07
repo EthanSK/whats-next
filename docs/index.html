@@ -13,7 +13,7 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0E3325">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23211813'/%3E%3Cpath d='M10 11.5 C10 7 13 5 16.5 5 C20.5 5 22.5 7.6 22.5 10.5 C22.5 14 19.5 15.3 17.6 16.7 C16.3 17.7 16 18.8 16 20.5' fill='none' stroke='%23E8A33D' stroke-width='4.2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='26' r='2.8' fill='%23E8A33D'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=11242bfe1295">
   <script>
     /* Motion runs only with a visible Pause motion control, and starts off for reduced-motion users. */
     (function () {
@@ -34,7 +34,7 @@
       });
     })();
   </script>
-  <script src="site.js" defer></script>
+  <script src="site.js?v=c7a7d1ad1cc2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -296,50 +296,56 @@
 
       <div class="wrap">
         <h2 id="example-title">Example Call</h2>
-        <p class="lede">A simulation with made-up chats. It runs in this page and can’t see your Codex.</p>
+        <p class="lede">A simulation built from Ethan’s own calls, with chat names and details simplified, and simulated times and order. It runs in this page and can’t see your Codex. In the real calls he said yes to each finished chat; the other answers show what would happen instead.</p>
 
         <div class="demo" data-demo>
           <div class="pinned">
             <div class="pinned-head">
               <h3>Pinned</h3>
-              <span class="count" data-count>6 chats</span>
+              <span class="count" data-count>7 chats</span>
             </div>
             <ul class="chats" data-chats>
-              <li class="chat" data-id="csv">
+              <li class="chat" data-id="wake">
                 <svg class="chat-hand" viewBox="0 0 120 140" aria-hidden="true" focusable="false"><use href="#hand-ochre" width="120" height="140"/></svg>
-                <span class="chat-title">Fix CSV export dates</span>
-                <span class="chat-meta">From Voice, active 12 min ago</span>
+                <span class="chat-title">Wake phrase app</span>
+                <span class="chat-meta">Project chat, kept pinned</span>
+                <span class="chip chip-project">Ongoing project</span>
+              </li>
+              <li class="chat" data-id="dinner">
+                <svg class="chat-hand" viewBox="0 0 120 140" aria-hidden="true" focusable="false"><use href="#hand-ochre" width="120" height="140"/></svg>
+                <span class="chat-title">Salmon dinner</span>
+                <span class="chat-meta">From Voice, active 10 min ago</span>
                 <span class="chip chip-done">Finished</span>
               </li>
-              <li class="chat" data-id="invoices">
+              <li class="chat" data-id="bug">
                 <svg class="chat-hand" viewBox="0 0 120 140" aria-hidden="true" focusable="false"><use href="#hand-ochre" width="120" height="140"/></svg>
-                <span class="chat-title">Rename invoice PDFs</span>
-                <span class="chat-meta">From Voice, active 50 min ago</span>
+                <span class="chat-title">Floating controls bug report</span>
+                <span class="chat-meta">From Voice, active 25 min ago</span>
                 <span class="chip chip-done">Finished</span>
               </li>
-              <li class="chat" data-id="morning">
+              <li class="chat" data-id="handoff">
                 <svg class="chat-hand" viewBox="0 0 120 140" aria-hidden="true" focusable="false"><use href="#hand-ochre" width="120" height="140"/></svg>
-                <span class="chat-title">Morning Voice call</span>
-                <span class="chat-meta">Voice call chat, active 2 h ago</span>
+                <span class="chat-title">Voice handoff call</span>
+                <span class="chat-meta">Voice call chat on your other Mac</span>
                 <span class="chip chip-done">Call ended</span>
-              </li>
-              <li class="chat" data-id="pricing">
-                <svg class="chat-hand" viewBox="0 0 120 140" aria-hidden="true" focusable="false"><use href="#hand-ochre" width="120" height="140"/></svg>
-                <span class="chat-title">Pricing page copy</span>
-                <span class="chat-meta">From Voice, active 35 min ago</span>
-                <span class="chip chip-you">Needs your review</span>
-              </li>
-              <li class="chat" data-id="speaker">
-                <svg class="chat-hand" viewBox="0 0 120 140" aria-hidden="true" focusable="false"><use href="#hand-ochre" width="120" height="140"/></svg>
-                <span class="chat-title">Speaker switching</span>
-                <span class="chat-meta">From Voice, active 5 min ago</span>
-                <span class="chip chip-you">Needs your choice</span>
               </li>
               <li class="chat" data-id="website">
                 <svg class="chat-hand" viewBox="0 0 120 140" aria-hidden="true" focusable="false"><use href="#hand-ochre" width="120" height="140"/></svg>
-                <span class="chat-title">Website</span>
-                <span class="chat-meta">Project chat, active 2 min ago</span>
-                <span class="chip chip-project">Ongoing project</span>
+                <span class="chat-title">What’s Next website</span>
+                <span class="chat-meta">From Voice, active 15 min ago</span>
+                <span class="chip chip-you">Needs your review</span>
+              </li>
+              <li class="chat" data-id="split">
+                <svg class="chat-hand" viewBox="0 0 120 140" aria-hidden="true" focusable="false"><use href="#hand-ochre" width="120" height="140"/></svg>
+                <span class="chat-title">Split command fix</span>
+                <span class="chat-meta">From Voice, active 1 h ago</span>
+                <span class="chip chip-you">Needs a live test</span>
+              </li>
+              <li class="chat" data-id="speaker">
+                <svg class="chat-hand" viewBox="0 0 120 140" aria-hidden="true" focusable="false"><use href="#hand-ochre" width="120" height="140"/></svg>
+                <span class="chat-title">Kitchen speaker replacement</span>
+                <span class="chat-meta">From Voice, active 5 min ago</span>
+                <span class="chip chip-you">Needs your choice</span>
               </li>
             </ul>
           </div>
@@ -372,6 +378,7 @@
                 <div class="pick-actions">
                   <button class="pill pill-strong" type="button" data-pick="chosen">Unpin the ones I ticked</button>
                   <button class="pill pill-quiet" type="button" data-pick="all">Unpin all of them</button>
+                  <button class="pill pill-quiet" type="button" data-pick="name">Just say a name</button>
                   <button class="pill pill-quiet" type="button" data-pick="none">Not now</button>
                 </div>
                 <p class="pick-hint" data-pick-hint></p>
@@ -418,19 +425,20 @@
             <div class="turn turn-codex">
               <span class="who">Codex</span>
               <p class="reply">
-                <span class="seg"><span class="tag"><span class="tag-num">1</span> <span class="tag-label">Item</span></span> <span class="seg-text"><mark>Fix CSV export dates</mark> corrects the dates in your exports.</span></span>
-                <span class="seg"><span class="tag"><span class="tag-num">2</span> <span class="tag-label">Status</span></span> <span class="seg-text">Fixed and tested. It’s routine, so there’s no review to wait for.</span></span>
-                <span class="seg"><span class="tag"><span class="tag-num">3</span> <span class="tag-label">Confidence and effort</span></span> <span class="seg-text">Ten out of ten it’s done; just your yes.</span></span>
+                <span class="seg"><span class="tag"><span class="tag-num">1</span> <span class="tag-label">Item</span></span> <span class="seg-text"><mark>Salmon dinner</mark> talked you through cooking tonight’s salmon.</span></span>
+                <span class="seg"><span class="tag"><span class="tag-num">2</span> <span class="tag-label">Status</span></span> <span class="seg-text">Cooked, and your verdict’s saved with tonight’s settings. There’s nothing for you to review.</span></span>
+                <span class="seg"><span class="tag"><span class="tag-num">3</span> <span class="tag-label">Confidence and effort</span></span> <span class="seg-text">Nine out of ten it’s done; just your yes.</span></span>
                 <span class="seg"><span class="tag"><span class="tag-num">4</span> <span class="tag-label">Action</span></span> <span class="seg-text">Can I unpin it?</span></span>
               </p>
             </div>
-            <figcaption>Example reply. Chat names on this page are made up.</figcaption>
+            <figcaption>Adapted from one of Ethan’s calls. He said yes, and the chat was unpinned.</figcaption>
           </figure>
 
           <ol class="trail">
             <li>
               <svg class="glyph" viewBox="0 0 120 140" aria-hidden="true" focusable="false"><use href="#hand-ochre" width="120" height="140"/></svg>
               <p><strong>Finished chats first.</strong> A pinned chat created from Voice that’s completely done comes before anything else. Done includes your reviews and decisions, not just a final reply. A Voice call’s own chat counts once the call has ended, its open work has a new owner and it has no other job.</p>
+              <p class="small">In Ethan’s calls, Salmon dinner and his bug report came off after his yes. The What’s Next website was published and tested, but it stayed “needs review” because he hadn’t looked at it yet.</p>
             </li>
             <li>
               <svg class="glyph" viewBox="0 0 120 140" aria-hidden="true" focusable="false">
@@ -441,6 +449,7 @@
                 </g>
               </svg>
               <p><strong>Then the shortest whole path.</strong> If nothing is finished, it picks the chat with the least left to do overall. A quick next step doesn’t make a chat close to done if building and testing still follow it.</p>
+              <p class="small">Codex once offered Ethan’s kitchen speaker replacement next, because his only effort was one choice. He corrected it: he wanted “the easiest to unpin, not the easiest to do”. Ordering and setting up a speaker still follow the pick.</p>
             </li>
             <li>
               <svg class="glyph" viewBox="0 0 120 140" aria-hidden="true" focusable="false">
@@ -450,6 +459,7 @@
                 </g>
               </svg>
               <p><strong>Recent activity breaks ties.</strong> When two chats are close, the one with newer real activity goes first. Opening a chat or moving its pin doesn’t count.</p>
+              <p class="small">In the example call, Salmon dinner goes before the bug report only because its simulated activity is newer; both need just a yes.</p>
             </li>
           </ol>
         </div>
@@ -467,11 +477,11 @@
             <h3>What It Won’t Do</h3>
             <ul class="nots">
               <li>Unpin a chat without your yes for that exact chat. After each unpin, it checks Pinned again before the next one.</li>
-              <li>Treat a list as permission. When it lists chats to unpin, you say which ones; just naming a chat isn’t a yes.</li>
+              <li>Treat a list as permission. When it lists chats to unpin, you say which ones; just naming a chat isn’t a yes. When Ethan answered a list with one chat’s name, Codex asked again before unpinning anything.</li>
               <li>Treat a delivered report as reviewed. Investigations, reports and designs you haven’t looked at stay “needs review”, and they’re left off the unpin list.</li>
               <li>Invent a review for routine work you didn’t ask to check.</li>
               <li>Run outside a live Voice call. Typed questions, dictation and ended calls get a normal answer.</li>
-              <li>Treat a score as proof. Confidence and effort are estimates. Nine out of ten only narrows the unpin list; it never makes an unfinished chat count as finished.</li>
+              <li>Treat a score as proof. Confidence and effort are estimates. Nine out of ten only narrows the unpin list; it never makes an unfinished chat count as finished. Ethan’s split command fix passed its recorded tests and still stayed unfinished while its live check was open.</li>
               <li>Start new work because it recommended something.</li>
               <li>Claim it checked a computer it couldn’t reach. It names the one it missed, and says a list only covers the others.</li>
             </ul>
@@ -578,6 +588,7 @@
           <li>Git, if you install and update with Git.</li>
         </ul>
         <p class="small">It’s a set of instructions for your agent. It isn’t an app, an MCP server, a Voice engine or a bridge, and it can’t add tools your Codex doesn’t have.</p>
+        <p class="small">Ethan uses What’s Next with a companion, Voice Mode Skill. It sets his conversation preferences for a call: quick answers, repeats, interruptions and an explicit sign-off. It isn’t a Voice engine, and it’s optional, because the Voice checks What’s Next relies on are bundled in. Voice Mode Skill isn’t public yet.</p>
       </div>
     </section>
 

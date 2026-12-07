@@ -98,97 +98,114 @@
   var demo = document.querySelector('[data-demo]');
   if (!demo) return;
 
+  // The chats are adapted from Ethan’s own Voice calls, with names and details simplified.
+  // Nothing here is a recording, and nothing here is connected to anyone’s sidebar.
   var TITLES = {
-    csv: 'Fix CSV export dates',
-    invoices: 'Rename invoice PDFs',
-    morning: 'Morning Voice call',
-    pricing: 'Pricing page copy',
-    speaker: 'Speaker switching',
-    website: 'Website'
+    dinner: 'Salmon dinner',
+    bug: 'Floating controls bug report',
+    handoff: 'Voice handoff call',
+    website: 'What’s Next website',
+    split: 'Split command fix',
+    speaker: 'Kitchen speaker replacement',
+    wake: 'Wake phrase app'
   };
 
-  // Finished chats, newer meaningful activity first (their closure paths are equal).
-  // All three are verified finished and at least nine out of ten ready.
-  var FINISHED = ['csv', 'invoices', 'morning'];
-  // Unfinished chats, shortest whole path to finished first.
-  // Pricing page copy was delivered but not read, so it stays unfinished: delivery isn’t review.
-  var UNFINISHED = ['pricing', 'speaker'];
+  // Finished chats, newer meaningful activity first (their closure paths are equal: just a yes).
+  // All three are verified finished, nine out of ten ready, and each was approved and unpinned in a real call.
+  var FINISHED = ['dinner', 'bug', 'handoff'];
+  // Unfinished chats, shortest whole path to finished first, not the quickest next step.
+  // The website was delivered but not looked at, so it stays unfinished: delivery isn’t review.
+  var UNFINISHED = ['website', 'split', 'speaker'];
 
   var COUNT = ['No', 'One', 'Two', 'Three'];
   var NUMBER = ['none', 'one', 'two', 'three'];
 
   // Plain “What’s next?”: one chat, item, status, confidence and effort, action.
   var REPLIES = {
-    csv: [
-      { label: 'Item', name: 'Fix CSV export dates', text: ' corrects the dates in your exports.' },
-      { label: 'Status', text: 'Fixed and tested. It’s routine, so there’s no review to wait for.' },
-      { label: 'Confidence and effort', text: 'Ten out of ten it’s done; just your yes.' },
-      { label: 'Action', text: 'Can I unpin it?' }
-    ],
-    invoices: [
-      { label: 'Item', name: 'Rename invoice PDFs', text: ' gives your invoices dated file names.' },
-      { label: 'Status', text: 'All 48 renamed and spot-checked. It’s routine, so there’s no review to wait for.' },
+    dinner: [
+      { label: 'Item', name: 'Salmon dinner', text: ' talked you through cooking tonight’s salmon.' },
+      { label: 'Status', text: 'Cooked, and your verdict’s saved with tonight’s settings. There’s nothing for you to review.' },
       { label: 'Confidence and effort', text: 'Nine out of ten it’s done; just your yes.' },
       { label: 'Action', text: 'Can I unpin it?' }
     ],
-    morning: [
-      { label: 'Item', name: 'Morning Voice call', text: ' ran this morning’s call.' },
-      { label: 'Status', text: 'The call ended, and its open task moved to Speaker switching, which took it on.' },
-      { label: 'Confidence and effort', text: 'Ten out of ten it’s done; just your yes.' },
+    bug: [
+      { label: 'Item', name: 'Floating controls bug report', text: ' reports Voice’s floating controls vanishing when you switched chats.' },
+      { label: 'Status', text: 'Submitted, with nothing else to do there. It’s routine, so there’s no review to wait for.' },
+      { label: 'Confidence and effort', text: 'Nine out of ten it’s done; just your yes.' },
       { label: 'Action', text: 'Can I unpin it?' }
     ],
-    pricing: [
-      { label: 'Item', name: 'Pricing page copy', text: ' rewrites the pricing page.' },
-      { label: 'Status', text: 'Needs review. The draft’s been sent, but you haven’t read it yet.' },
-      { label: 'Confidence and effort', text: 'I can’t call it ready until you’ve read it; after that, any changes you ask for.' },
-      { label: 'Action', text: 'Read the draft and tell me if it’s good to go.' }
+    handoff: [
+      { label: 'Item', name: 'Voice handoff call', text: ' ran an earlier call on your other Mac.' },
+      { label: 'Status', text: 'The call ended, and its work was handed over to another chat.' },
+      { label: 'Confidence and effort', text: 'Nine out of ten it’s done; just your yes.' },
+      { label: 'Action', text: 'Can I unpin it?' }
+    ],
+    website: [
+      { label: 'Item', name: 'What’s Next website', text: ' redesigns the skill’s website.' },
+      { label: 'Status', text: 'Needs review. It’s published and tested, but you haven’t looked at it yet.' },
+      { label: 'Confidence and effort', text: 'I can’t call it ready until you’ve looked; after that, any changes you ask for.' },
+      { label: 'Action', text: 'Have a look and tell me if it’s what you wanted.' }
+    ],
+    split: [
+      { label: 'Item', name: 'Split command fix', text: ' stops a pause from breaking a spoken command.' },
+      { label: 'Status', text: 'Installed and passed its recorded tests, but the live check is still open.' },
+      { label: 'Confidence and effort', text: 'Passing tests doesn’t make it finished. One live test from you, and more fixing if it fails.' },
+      { label: 'Action', text: 'Say “Show… Voice” with a short pause, and tell me if Voice opens.' }
     ],
     speaker: [
-      { label: 'Item', name: 'Speaker switching', text: ' adds a shortcut to change speakers.' },
-      { label: 'Status', text: 'The plan is ready; it needs your default speaker.' },
-      { label: 'Effort', text: 'A quick choice now, then a test with real speakers once it’s built.' },
-      { label: 'Action', text: 'Which speaker should be the default?' }
+      { label: 'Item', name: 'Kitchen speaker replacement', text: ' finds a new speaker for the kitchen.' },
+      { label: 'Status', text: 'The shortlist’s ready; it needs your pick.' },
+      { label: 'Effort', text: 'A quick choice now, then ordering it, setting it up and checking it with your Mac.' },
+      { label: 'Action', text: 'Another of the speaker that already works with your setup, or a bigger one that hasn’t been tried with your Mac?' }
     ]
   };
 
   // “What’s next to unpin?”: one line per ready chat with its evidence, score and what’s left.
+  // Grouping these three into one list is part of the simulation; in real calls each was offered on its own.
   var LIST = {
-    csv: ': fixed and tested, and it’s routine, so there’s nothing to review. Ten out of ten; just your yes.',
-    invoices: ': all 48 renamed and spot-checked. Nine out of ten; just your yes.',
-    morning: ': the call ended, and Speaker switching took over its open task. Ten out of ten; just your yes.'
+    dinner: ': cooked, and your verdict’s saved with tonight’s settings. Nine out of ten; just your yes.',
+    bug: ': submitted, with nothing else to do, and it’s routine, so there’s nothing to review. Nine out of ten; just your yes.',
+    handoff: ': the call ended, and its work moved to another chat. It’s on your other Mac. Nine out of ten; just your yes.'
   };
 
   var WHY = {
-    csv: [
+    dinner: [
       'Finished chats come first.',
-      'It’s a routine fix you didn’t ask to check, so it isn’t waiting on a review.'
+      'It helped you cook and didn’t send you anything to read, so there’s no review to wait for.'
     ],
-    invoices: [
+    bug: [
       'Finished chats come first.',
-      'Nine out of ten, because it spot-checked the files rather than opening every one.'
+      'Sending a bug report is routine, so it doesn’t wait on a review.'
     ],
-    morning: [
+    handoff: [
       'A Voice call’s own chat counts once the call has ended and its open work has a new owner.',
-      'It has no other job left.'
+      'It has no other job left.',
+      'It’s on your other Mac, which it could check, so it’s included.'
     ],
-    pricing: [
+    website: [
       'Nothing finished is left to unpin.',
-      'Sending you the draft doesn’t mean you’ve read it, so it isn’t finished.',
-      'Speaker switching has a quicker next step, but building and a speaker test still follow. This chat is closer to done.',
-      'Website is a project chat, so it’s never a cleanup candidate.'
+      'You asked for this design, and publishing it doesn’t mean you’ve looked at it, so it isn’t finished.',
+      'The others have further to go: Split command fix needs a live test, and Kitchen speaker replacement needs ordering and setting up after your pick.',
+      'Wake phrase app is a project chat you keep pinned, so it’s never a cleanup candidate.'
+    ],
+    split: [
+      'What’s Next website was just offered, so it moves on.',
+      'A score or a passing test can’t make it finished while the live check is open.',
+      'Kitchen speaker replacement only needs a quick pick right now, but ordering and setting it up still follow. This chat is closer to done.'
     ],
     speaker: [
-      'Pricing page copy was just offered, so it moves on.',
-      'Its next step is quick, but building and a test with real speakers still follow.'
+      'Split command fix was just offered, so it moves on.',
+      'Picking is quick, but ordering, setup and a check with your Mac still follow. What counts is the easiest to unpin, not the easiest to do.'
     ]
   };
 
   var LIST_WHY = [
     '“What’s next to unpin?” lists every finished chat it’s at least nine out of ten sure about.',
-    'Pricing page copy is left off: you haven’t read the draft, so it isn’t finished.',
-    'The list is only a suggestion. Saying a chat’s name isn’t a yes; you pick which ones.',
-    'If it couldn’t reach a computer, it would name it and say the list only covers the others.'
+    'What’s Next website and Split command fix are left off: one’s waiting on your look, the other on a live test.',
+    'The list is only a suggestion. Saying a chat’s name isn’t a yes; you pick which ones.'
   ];
+  var REACH = 'If it couldn’t reach a computer, it would name it and say the list only covers the others.';
+  var REACH_OTHER_MAC = 'Voice handoff call is on your other Mac, which it could check. ' + REACH;
 
   var list = demo.querySelector('[data-chats]');
   var countEl = demo.querySelector('[data-count]');
@@ -215,7 +232,7 @@
 
   function freshState() {
     return {
-      pinned: new Set(['csv', 'invoices', 'morning', 'pricing', 'speaker', 'website']),
+      pinned: new Set(['wake', 'dinner', 'bug', 'handoff', 'website', 'split', 'speaker']),
       declined: new Set(),
       offered: new Set(),
       pending: null,
@@ -500,7 +517,7 @@
     if (open.length) {
       var next = open[0];
       var reasons = WHY[next].slice();
-      if (next === 'pricing' && finishedStillPinned.length) {
+      if (next === 'website' && finishedStillPinned.length) {
         reasons[0] = 'You said not now to the finished chats, so it moves on to unfinished work.';
       }
       pick([next]);
@@ -522,13 +539,14 @@
       if (finishedStillPinned.length) {
         codexSays('Nothing else is ready to unpin. You said not now to ' + names(finishedStillPinned) + '.');
       } else {
-        codexSays('Nothing is ready to unpin. Pricing page copy still needs your review.');
+        codexSays('Nothing is ready to unpin. The unfinished ones are waiting on your review, a live test or your pick.');
       }
       showWhy(['“What’s next to unpin?” only lists finished chats it’s at least nine out of ten sure about.']);
       return;
     }
 
     var why = LIST_WHY.slice();
+    why.push(ready.indexOf('handoff') !== -1 ? REACH_OTHER_MAC : REACH);
     if (saidNotNow.length) {
       why.splice(1, 0, 'You said not now to ' + names(saidNotNow) + ', so it doesn’t offer ' + (saidNotNow.length === 1 ? 'it' : 'them') + ' again.');
     }
@@ -577,10 +595,22 @@
     }, 700);
   }
 
-  // Your answer to the list. Only the chats you name are unpinned; the rest stay pinned.
+  // Your answer to the list. Only the chats you approve are unpinned; the rest stay pinned.
   function choose(kind) {
     var offered = state.pendingList;
     if (!offered || state.busy) return;
+
+    // Saying a listed chat’s name back isn’t a yes. Adapted from a real call:
+    // Codex asked again, and nothing was unpinned until the answer came.
+    if (kind === 'name') {
+      var named = offered[offered.length - 1];
+      pickHint.textContent = '';
+      transcript.appendChild(turn('You', TITLES[named] + '.'));
+      codexSays('Saying a chat’s name isn’t a yes, so nothing’s changed. Which ones should I unpin?');
+      showWhy(['Naming a chat isn’t a yes. It asks again, and nothing changes until you say which ones.'], 'Why It Asks');
+      return;
+    }
+
     var approved;
     if (kind === 'none') {
       approved = [];

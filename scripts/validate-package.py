@@ -82,6 +82,8 @@ def validate_links(root: Path, files: dict) -> int:
             if target.endswith("/"):
                 target += "index.html"
             assert target in files, f"Broken link in {name}: {destination}"
+            if name.endswith(".html") and Path(target).suffix in {".css", ".js"}:
+                assert parsed.query == "v=" + files[target][:12], f"Stale asset version in {name}: {destination}"
             if parsed.fragment:
                 document = (root / target).read_text()
                 headings = re.findall(r"^#+ (.+)$", document, re.M)

@@ -1236,6 +1236,12 @@ figcaption {
   font-stretch: condensed;
 }
 
+/* A short example from Ethan’s calls, under the rule it illustrates. */
+.trail li > .small {
+  grid-column: 2;
+  margin-top: -0.5rem;
+}
+
 .split {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
