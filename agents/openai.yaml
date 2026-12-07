@@ -1,0 +1,4 @@
+interface:
+  display_name: "What’s Next"
+  short_description: "Choose the next chat during live Voice"
+  default_prompt: "Use $whats-next during this active Voice call to choose the next chat or action."

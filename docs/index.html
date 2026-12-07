@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What’s Next · Codex skill for Voice</title>
+  <meta name="description" content="During a Codex Voice call, ask “what’s next?” and get one pinned chat to finish or unpin. Ethan SK’s own skill, published as he uses it.">
+  <link rel="canonical" href="https://ethansk.github.io/whats-next/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="What’s Next">
+  <meta property="og:description" content="During a Codex Voice call, ask “what’s next?” and get one pinned chat to finish or unpin.">
+  <meta property="og:url" content="https://ethansk.github.io/whats-next/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#E8EDF0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F161C" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121D27'/%3E%3Cpath d='M12 9l8 7-8 7' fill='none' stroke='%23F3CF3E' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top">What’s Next</a>
+      <nav class="nav" aria-label="Sections">
+        <a class="nav-section" href="#how">How It Picks</a>
+        <a class="nav-section" href="#example">Example</a>
+        <a class="nav-section" href="#install">Install</a>
+        <a class="nav-section" href="#not-ethan">Not Ethan?</a>
+        <a href="https://github.com/EthanSK/whats-next">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">Codex skill · Voice only</p>
+          <h1 id="hero-title">What’s Next</h1>
+          <p class="dek">During a Codex Voice call, ask “what’s next?” and get one pinned chat to finish or unpin.</p>
+          <p class="byline">Ethan SK’s own skill, published as he uses it.</p>
+          <div class="copyrow">
+            <span class="copyrow-label" id="hero-prompt-label">Ask Codex</span>
+            <code class="copyrow-code" id="hero-prompt">Install the skill from https://github.com/EthanSK/whats-next</code>
+            <button class="copy" type="button" data-copy="hero-prompt" aria-describedby="hero-prompt-label">Copy</button>
+          </div>
+        </div>
+
+        <figure class="call call-hero">
+          <div class="call-bar">
+            <svg class="wave" viewBox="0 0 20 14" aria-hidden="true" focusable="false"><rect x="0" y="5" width="2.4" height="4" rx="1.2"/><rect x="4.4" y="2" width="2.4" height="10" rx="1.2"/><rect x="8.8" y="0" width="2.4" height="14" rx="1.2"/><rect x="13.2" y="3" width="2.4" height="8" rx="1.2"/><rect x="17.6" y="5.5" width="2.4" height="3" rx="1.2"/></svg>
+            <span>Voice call</span>
+          </div>
+          <div class="turn turn-you">
+            <span class="who">You</span>
+            <p>What’s next?</p>
+          </div>
+          <div class="turn turn-codex">
+            <span class="who">Codex</span>
+            <p class="reply reply-hero">
+              <span class="seg" style="--i:0"><span class="tag">1 Item</span><mark>Fix CSV export dates</mark> corrects the dates in your exports.</span>
+              <span class="seg" style="--i:1"><span class="tag">2 Status</span>Tested, and you checked the file.</span>
+              <span class="seg" style="--i:2"><span class="tag">3 Confidence · effort</span>Ten out of ten it’s done; just your yes.</span>
+              <span class="seg" style="--i:3"><span class="tag">4 Action</span>Can I unpin it?</span>
+            </p>
+          </div>
+          <figcaption>Example reply. Chat names on this page are made up.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <h2 id="how-title">How It Picks</h2>
+        <p class="lede">Every answer names one chat, gives its status, says what’s left for you, then the next step.</p>
+
+        <ol class="steps">
+          <li>
+            <p><strong>Finished chats first.</strong> A pinned chat created from Voice that’s completely done comes before anything else. Done includes your reviews and decisions, not just a final reply. A Voice call’s own chat counts once the call has ended, its open work has a new owner and it has no other job.</p>
+          </li>
+          <li>
+            <p><strong>Then the shortest whole path.</strong> If nothing is finished, it picks the chat with the least left to do overall. A quick next step doesn’t make a chat close to done if building and testing still follow it.</p>
+          </li>
+          <li>
+            <p><strong>Recent activity breaks ties.</strong> When two chats are close, the one with newer real activity goes first. Opening a chat or moving its pin doesn’t count.</p>
+          </li>
+        </ol>
+
+        <div class="split">
+          <div>
+            <h3>Things to Say</h3>
+            <dl class="phrases">
+              <div><dt>“What’s next?”</dt><dd>Picks one chat to finish or unpin.</dd></div>
+              <div><dt>“What’s next to unpin?”</dt><dd>Only looks at finished chats, and says so when none are ready.</dd></div>
+              <div><dt>“What’s next after that?”</dt><dd>Steps back from what you’re on, without cancelling it.</dd></div>
+            </dl>
+          </div>
+          <div>
+            <h3>What It Won’t Do</h3>
+            <ul class="nots">
+              <li>Unpin a chat without your yes for that exact chat. After unpinning, it checks Pinned again before moving on.</li>
+              <li>Run outside a live Voice call. Typed questions, dictation and ended calls get a normal answer.</li>
+              <li>Treat a score as proof. Confidence and effort are estimates; they never make an unfinished chat count as finished.</li>
+              <li>Start new work because it recommended something.</li>
+              <li>Claim it checked a computer it couldn’t reach. It names the one it missed.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="example" aria-labelledby="example-title">
+      <div class="wrap">
+        <h2 id="example-title">Example Call</h2>
+        <p class="lede">A simulation with made-up chats. It runs in this page and can’t see your Codex.</p>
+
+        <div class="demo" data-demo>
+          <div class="pinned">
+            <div class="pinned-head">
+              <h3>Pinned</h3>
+              <span class="count" data-count>5 chats</span>
+            </div>
+            <ul class="chats" data-chats>
+              <li class="chat" data-id="csv">
+                <span class="chat-title">Fix CSV export dates</span>
+                <span class="chat-meta">From Voice · active 12 min ago</span>
+                <span class="chip chip-done">Finished</span>
+              </li>
+              <li class="chat" data-id="morning">
+                <span class="chat-title">Morning Voice call</span>
+                <span class="chat-meta">Voice call chat · active 2 h ago</span>
+                <span class="chip chip-done">Call ended</span>
+              </li>
+              <li class="chat" data-id="pricing">
+                <span class="chat-title">Pricing page copy</span>
+                <span class="chat-meta">From Voice · active 35 min ago</span>
+                <span class="chip chip-you">Needs your review</span>
+              </li>
+              <li class="chat" data-id="speaker">
+                <span class="chat-title">Speaker switching</span>
+                <span class="chat-meta">From Voice · active 5 min ago</span>
+                <span class="chip chip-you">Needs your choice</span>
+              </li>
+              <li class="chat" data-id="website">
+                <span class="chat-title">Website</span>
+                <span class="chat-meta">Project chat · active 2 min ago</span>
+                <span class="chip chip-project">Ongoing project</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="call call-demo" data-call>
+            <div class="call-bar">
+              <svg class="wave" viewBox="0 0 20 14" aria-hidden="true" focusable="false"><rect x="0" y="5" width="2.4" height="4" rx="1.2"/><rect x="4.4" y="2" width="2.4" height="10" rx="1.2"/><rect x="8.8" y="0" width="2.4" height="14" rx="1.2"/><rect x="13.2" y="3" width="2.4" height="8" rx="1.2"/><rect x="17.6" y="5.5" width="2.4" height="3" rx="1.2"/></svg>
+              <label class="switch">
+                <input type="checkbox" role="switch" checked data-voice>
+                <span>Voice call</span>
+              </label>
+            </div>
+
+            <div class="transcript" data-transcript aria-live="polite">
+              <p class="hint">Say “What’s next?” to start.</p>
+            </div>
+
+            <div class="controls">
+              <div class="say" role="group" aria-label="Say">
+                <button class="pill" type="button" data-say="next">What’s next?</button>
+                <button class="pill" type="button" data-say="unpin">What’s next to unpin?</button>
+              </div>
+              <div class="answer" role="group" aria-label="Answer" data-answer-group hidden>
+                <button class="pill pill-strong" type="button" data-answer="yes">Yes, unpin it</button>
+                <button class="pill pill-quiet" type="button" data-answer="no">Not now</button>
+              </div>
+            </div>
+
+            <div class="why" data-why hidden>
+              <h4>Why This One</h4>
+              <ul data-why-list></ul>
+            </div>
+
+            <button class="reset" type="button" data-reset>Reset</button>
+          </div>
+        </div>
+        <noscript><p class="noscript">The example needs JavaScript. Everything else on this page works without it.</p></noscript>
+      </div>
+    </section>
+
+    <section class="section" id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <h2 id="install-title">Install</h2>
+
+        <div class="methods">
+          <div class="method">
+            <h3 id="ask-label">Ask Codex</h3>
+            <div class="codeblock">
+              <code id="install-prompt">Install the skill from https://github.com/EthanSK/whats-next</code>
+              <button class="copy" type="button" data-copy="install-prompt" aria-describedby="ask-label">Copy</button>
+            </div>
+          </div>
+          <div class="method">
+            <h3 id="clone-label">Or Clone It</h3>
+            <div class="codeblock">
+              <code id="install-clone">git clone https://github.com/EthanSK/whats-next.git ~/.agents/skills/whats-next</code>
+              <button class="copy" type="button" data-copy="install-clone" aria-describedby="clone-label">Copy</button>
+            </div>
+            <p class="small">If that folder already exists, keep it and check what’s in it before installing.</p>
+          </div>
+        </div>
+        <p class="after-install">Start a new chat if Codex doesn’t pick up the skill. The <a href="https://developers.openai.com/codex/skills">Codex skills guide <span aria-hidden="true">↗</span></a> has the current install locations.</p>
+
+        <h3>What It Needs</h3>
+        <ul class="needs">
+          <li>Codex with Voice, plus tools that can list your pinned chats and read their history.</li>
+          <li>A tool that unpins a single chat, for unpinning after your yes.</li>
+          <li>For more than one computer, an existing connection that can read chats on each one. Without it, the skill tells you which computer it couldn’t check.</li>
+          <li>Python 3.9 or later for the weekly update check. It only uses the standard library.</li>
+          <li>Git, if you install and update with Git.</li>
+        </ul>
+        <p class="small">It’s a set of instructions for your agent. It isn’t an app, an MCP server, a Voice engine or a bridge, and it can’t add tools your Codex doesn’t have.</p>
+      </div>
+    </section>
+
+    <section class="section section-ethan" id="not-ethan" aria-labelledby="ethan-title">
+      <div class="wrap ethan-grid">
+        <div>
+          <h2 id="ethan-title">Not Ethan?</h2>
+          <p>The skill is Ethan’s own setup: his name, his M1 and M4 Macs, Agent Bridge and his dated notes are all in it. Until you change it, your agent skips the parts that don’t apply to you.</p>
+        </div>
+        <div>
+          <p class="say-label" id="adapt-label">To make it yours, say:</p>
+          <div class="codeblock codeblock-strong">
+            <code id="adapt-prompt">Use $whats-next and automatically clean up for me</code>
+            <button class="copy" type="button" data-copy="adapt-prompt" aria-describedby="adapt-label">Copy</button>
+          </div>
+          <p>Your agent rewrites your installed copy to fit your setup, usually by cutting what only applies to Ethan. The safety checks stay: Voice only, finished chats first, and your yes before any unpin.</p>
+          <p>It only edits the skill. It won’t unpin, delete or message chats, change other apps, or touch Ethan’s copy.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-last" id="updates" aria-labelledby="updates-title">
+      <div class="wrap">
+        <h2 id="updates-title">Updates</h2>
+        <div class="prose">
+          <p>When you use the skill, your agent checks for a newer version about once a week. If there is one, it tells you what changed and asks before installing.</p>
+          <p>It never writes over your edits, including an adapted copy; if an update can’t go in safely, it tells you instead. There’s no background process, so nothing is checked unless the skill is used. To stop the checks, tell your agent.</p>
+          <p>Each version is generated from the copy Ethan uses and reviewed before it’s published.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>Source-available under Ethan Source-Available No-Sale Terms 1.1, not an OSI-approved open-source license. Copyright © 2026 Ethan Sarif-Kattan.</p>
+      <nav class="footer-links" aria-label="Repository">
+        <a href="https://github.com/EthanSK/whats-next/blob/main/LICENSE">License</a>
+        <a href="https://github.com/EthanSK/whats-next/blob/main/LICENSING.md">Licensing</a>
+        <a href="https://github.com/EthanSK/whats-next">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </footer>
+
+  <p class="sr-only" aria-live="polite" data-status></p>
+</body>
+</html>
