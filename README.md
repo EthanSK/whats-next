@@ -1,0 +1,79 @@
+# What’s Next
+
+During a Codex Voice call, ask “what’s next?” and get one pinned chat to finish or unpin.
+
+This is Ethan SK’s own skill, published as he uses it. [Website](https://ethansk.github.io/whats-next/)
+
+> **You:** What’s next?
+>
+> **Codex:** Fix CSV export dates corrects the dates in your exports. Tested, and you checked the file. Ten out of ten it’s done; just your yes. Can I unpin it?
+
+_Example reply. The chat is made up._
+
+Every answer names one chat, gives its status, says what’s left for you, then the next step. For a finished chat, it also says how sure it is, then asks before unpinning.
+
+## How It Picks
+
+1. **Finished chats first.** A pinned chat created from Voice that’s completely done comes before anything else. Done includes your reviews and decisions, not just a final reply. A Voice call’s own chat counts once the call has ended, its open work has a new owner and it has no other job.
+2. **Then the shortest whole path.** If nothing is finished, it picks the chat with the least left to do overall. A quick next step doesn’t make a chat close to done if building and testing still follow it.
+3. **Recent activity breaks ties.** When two chats are close, the one with newer real activity goes first. Opening a chat or moving its pin doesn’t count.
+
+What you can say during a call:
+
+- “What’s next?” picks one chat to finish or unpin.
+- “What’s next to unpin?” only looks at finished chats, and says so when none are ready.
+- “What’s next after that?” steps back from what you’re on, without cancelling it.
+
+It never unpins a chat just because you asked what’s next. It asks about that exact chat, unpins it after your yes, then checks Pinned again before moving on. Confidence and effort are estimates; they never make an unfinished chat count as finished. Typed questions, dictation and ended calls get a normal answer, because the skill only runs during a live Voice call.
+
+## Install
+
+Ask Codex:
+
+```text
+Install the skill from https://github.com/EthanSK/whats-next
+```
+
+Or clone it into your user skills folder:
+
+```sh
+git clone https://github.com/EthanSK/whats-next.git ~/.agents/skills/whats-next
+```
+
+If `~/.agents/skills/whats-next` already exists, keep it and check what’s in it before installing. Start a new chat if Codex doesn’t pick up the skill. The [Codex skills guide](https://developers.openai.com/codex/skills) has the current install locations.
+
+## Not Ethan?
+
+The skill is Ethan’s own setup: his name, his M1 and M4 Macs, Agent Bridge and his dated notes are all in it. Until you change it, your agent skips the parts that don’t apply to you.
+
+To make it yours, say:
+
+```text
+Use $whats-next and automatically clean up for me
+```
+
+Your agent rewrites your installed copy to fit your setup, usually by cutting what only applies to Ethan. The safety checks stay: Voice only, finished chats first, and your yes before any unpin. It only edits the skill. It won’t unpin, delete or message chats, change other apps, or touch Ethan’s copy.
+
+## What It Needs
+
+- Codex with Voice, plus tools that can list your pinned chats and read their history.
+- A tool that unpins a single chat, for unpinning after your yes.
+- For more than one computer, an existing connection that can read chats on each one. Without it, the skill tells you which computer it couldn’t check.
+- Python 3.9 or later for the weekly update check. It only uses the standard library.
+- Git, if you install and update with Git.
+
+It’s a set of instructions for your agent. It isn’t an app, an MCP server, a Voice engine or a bridge, and it can’t add tools your Codex doesn’t have. The [skill](SKILL.md) and its [host integration](references/host-integration.md) reference have the full rules.
+
+## Updates
+
+When you use the skill, your agent checks this repository for a newer version about once a week. If there is one, it tells you what changed and asks before installing. It never writes over your edits, including an adapted copy; if an update can’t go in safely, it tells you instead. There’s no background process, so nothing is checked unless the skill is used. To stop the checks, tell your agent. The [update procedure](references/public-updates.md) has the details.
+
+## Source and Privacy
+
+Each version is generated from the copy Ethan uses and reviewed before it’s published. `export-manifest.json` records the hashes of what went in and what came out. Public history starts with this repository.
+
+The session registry the skill keeps during a call stays on your computer. Don’t commit it here. The skill doesn’t upload your conversations.
+
+## License
+
+Source-available under [Ethan Source-Available No-Sale Terms 1.1](LICENSE), not an OSI-approved open-source license. You can use and modify it, including inside a business, and share copies for free with the license and notices included. You can’t sell it or charge for access to it. This summary isn’t the license; [LICENSE](LICENSE) has the terms and [LICENSING.md](LICENSING.md) says what they cover.
