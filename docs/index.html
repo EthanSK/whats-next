@@ -479,6 +479,7 @@
               <div><dt>“What’s next?”</dt><dd>Picks one chat to finish or unpin.</dd></div>
               <div><dt>“What’s next to unpin?”</dt><dd>Lists every finished chat it’s at least nine out of ten sure about, then asks which ones to unpin. If none are ready, it says so.</dd></div>
               <div><dt>“What’s next after that?”</dt><dd>Steps back from what you’re on, without cancelling it.</dd></div>
+              <div><dt>“Unpin [chat name]”</dt><dd>Unpins that chat; saying it is your yes. If the name could mean more than one chat, it checks which one you mean. If something important is clearly still open, it says “wait, this is still outstanding”, names it and waits for you.</dd></div>
             </dl>
           </div>
           <div>
@@ -486,6 +487,9 @@
             <ul class="nots">
               <li>Unpin a chat without your yes for that exact chat. After each unpin, it checks Pinned again before the next one.</li>
               <li>Treat a list as permission. When it lists chats to unpin, you say which ones; just naming a chat isn’t a yes. When Ethan answered a list with one chat’s name, Codex asked again before unpinning anything.</li>
+              <li>Ask for a second yes when you’ve said to unpin a chat. A doubt alone doesn’t stop it, and when you say something works, Codex takes your word for it, even if it couldn’t confirm that earlier.</li>
+              <li>Repeat an unpin you already did yourself. If a chat’s no longer pinned, it says so.</li>
+              <li>Cancel or archive a chat. Unpinning only takes it off Pinned.</li>
               <li>Treat a delivered report as reviewed. Investigations, reports and designs you haven’t looked at stay “needs review”, and they’re left off the unpin list.</li>
               <li>Invent a review for routine work you didn’t ask to check.</li>
               <li>Run outside a live Voice call. Typed questions, dictation and ended calls get a normal answer.</li>

@@ -23,6 +23,7 @@ What you can say during a call:
 - “What’s next?” picks one chat to finish or unpin.
 - “What’s next to unpin?” lists every finished chat it’s at least nine out of ten sure about, then asks which ones to unpin. If none are ready, it says so.
 - “What’s next after that?” steps back from what you’re on, without cancelling it.
+- “Unpin [chat name]” unpins that chat; saying it is your yes. If the name could mean more than one chat, it checks which one you mean. If something important is clearly still open, it says “wait, this is still outstanding”, names it and waits for you.
 
 > **You:** What’s next to unpin?
 >
@@ -35,6 +36,8 @@ What you can say during a call:
 _A simulated list built from Ethan’s calls. He approved each of these chats on its own, and once answered a list by saying just a name, which Codex didn’t take as a yes._
 
 The list is only a suggestion. You say exactly which chats to unpin, any of them or all of them; just naming a chat isn’t a yes. It rechecks each one right before unpinning it, then checks Pinned again before the next. Chats below nine out of ten are left off rather than padding the list, and the score never makes an unfinished chat count as finished. If it couldn’t reach one of your computers, it says which one and that the list only covers the others.
+
+A doubt alone doesn’t stop an unpin you asked for. When you say something works, Codex takes your word for it, even if it couldn’t confirm that earlier. If you already unpinned a chat yourself, it says so instead of doing it again. Unpinning doesn’t cancel a chat’s work or archive it.
 
 It never unpins a chat just because you asked what’s next. Typed questions, dictation and ended calls get a normal answer, because the skill only runs during a live Voice call.
 
