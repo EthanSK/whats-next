@@ -1291,6 +1291,108 @@ figcaption {
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 4.5 L16 15 M15.5 4 L4.5 16' fill='none' stroke='%23D86A4E' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
+/* Companion banner: Voice Mode Skill, after Things to Say and before Install.
+   A slab of river water with the Voice wave painted on it, so it reads as the
+   call’s companion rather than another part of What’s Next. No motion. */
+.companion {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(1.25rem, 3.5vw, 2.75rem);
+  margin-top: clamp(3.5rem, 8vw, 5.5rem);
+  padding: clamp(1.5rem, 3.5vw, 2.5rem) clamp(1.25rem, 4vw, 3rem);
+  border: 1.5px solid rgba(67, 201, 184, 0.5);
+  border-radius: var(--stone-shape);
+  background:
+    radial-gradient(ellipse 55% 90% at 0% 0%, rgba(67, 201, 184, 0.16), transparent 70%),
+    linear-gradient(160deg, #114540 0%, var(--river) 55%, #0A2A27 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(241, 230, 211, 0.08),
+    0 28px 50px -24px rgba(0, 0, 0, 0.75);
+}
+
+.companion-wave {
+  width: clamp(4.5rem, 9vw, 7.5rem);
+  height: auto;
+  aspect-ratio: 110 / 80;
+  transform: rotate(-6deg);
+}
+
+.companion h2 {
+  margin: 0 0 0.85rem;
+  font-size: clamp(2.2rem, 4.4vw, 3.2rem);
+  color: var(--kaolin);
+}
+
+.companion-text p {
+  max-width: 62ch;
+  margin: 0;
+}
+
+.companion-text .companion-note {
+  margin-top: 0.6rem;
+  color: var(--sand);
+  font-size: 1rem;
+}
+
+/* An ordinary link, set as a pill so it can’t be missed. Teal marks the
+   companion; ochre stays with What’s Next’s own actions. The transparent
+   border shows as an outline in forced colours. */
+.companion-link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.4rem;
+  white-space: nowrap;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.25rem;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  background: var(--rapids);
+  color: #06201C;
+  font: 600 1rem/1.2 var(--ui);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.companion-link:hover {
+  background: #7ADCCF;
+  color: #06201C;
+}
+
+.companion-link:focus-visible {
+  outline-color: var(--kaolin);
+}
+
+/* Narrower: the link moves under the words. Phones: everything stacks. */
+@media (max-width: 980px) {
+  .companion {
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: 1.4rem;
+  }
+
+  .companion-link {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 560px) {
+  .companion {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .companion-wave {
+    width: 4rem;
+  }
+
+  .companion-link {
+    grid-column: auto;
+    margin-top: 0.4rem;
+    white-space: normal;
+  }
+}
+
 /* The frieze: cave painters, running, at the foot of How It Picks */
 .frieze {
   position: relative;

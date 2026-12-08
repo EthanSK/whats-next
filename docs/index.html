@@ -21,7 +21,7 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0E3325">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23211813'/%3E%3Cpath d='M10 11.5 C10 7 13 5 16.5 5 C20.5 5 22.5 7.6 22.5 10.5 C22.5 14 19.5 15.3 17.6 16.7 C16.3 17.7 16 18.8 16 20.5' fill='none' stroke='%23E8A33D' stroke-width='4.2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='26' r='2.8' fill='%23E8A33D'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=11242bfe1295">
+  <link rel="stylesheet" href="style.css?v=25824ac9daea">
   <script>
     /* Motion runs only with a visible Pause motion control, and starts off for reduced-motion users. */
     (function () {
@@ -495,6 +495,26 @@
             </ul>
           </div>
         </div>
+
+        <!-- Companion banner: the rest of the call, painted as the Voice wave. One ordinary link out. -->
+        <section class="companion" aria-labelledby="companion-title">
+          <svg class="companion-wave" viewBox="0 0 110 80" aria-hidden="true" focusable="false">
+            <g filter="url(#paint)">
+              <g fill="#06201C" transform="translate(6 6)">
+                <rect x="0" y="25" width="12" height="20" rx="6"/><rect x="22" y="10" width="12" height="50" rx="6"/><rect x="44" y="0" width="12" height="70" rx="6"/><rect x="66" y="15" width="12" height="40" rx="6"/><rect x="88" y="27.5" width="12" height="15" rx="6"/>
+              </g>
+              <g fill="#43C9B8">
+                <rect x="0" y="25" width="12" height="20" rx="6"/><rect x="22" y="10" width="12" height="50" rx="6"/><rect x="44" y="0" width="12" height="70" rx="6"/><rect x="66" y="15" width="12" height="40" rx="6"/><rect x="88" y="27.5" width="12" height="15" rx="6"/>
+              </g>
+            </g>
+          </svg>
+          <div class="companion-text">
+            <h2 id="companion-title">Voice Mode Skill</h2>
+            <p>While What’s Next picks the next pinned chat, Ethan’s companion skill helps Codex Voice with the rest of the conversation. Codex gives the answer first, says it again when you ask “what?”, finishes an interrupted sentence when you say “yeah, continue” and ends the call when you say “bye chat”.</p>
+            <p class="companion-note">What’s Next works without it.</p>
+          </div>
+          <a class="companion-link" href="https://ethansk.github.io/voice-mode-skill/">Voice Mode Skill guide <span aria-hidden="true">↗</span></a>
+        </section>
       </div>
 
       <svg class="frieze" viewBox="0 0 1200 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
