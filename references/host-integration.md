@@ -34,7 +34,7 @@ Use the latest relevant evidence. If Ethan says the feature works, accept that a
 
 If Ethan says “I’m unpinning [chat]” himself, make the same quick outstanding-work check while the move is still planned; warn only about a specific important item supported by highly confident current evidence. The announcement is not a request for a duplicate agent mutation. Check the actual pin state and acknowledge it if already off. An investigation may leave Pinned when its remaining repair is verifiably owned by another named chat and Ethan approved that handoff; do not call the underlying repair complete or unpin its owner or unrelated chats.
 
-For a request for the agent to unpin, resolve an ambiguous name to the exact target before acting. Read its current native pin state: if it is already unpinned, acknowledge that and do not replay the mutation or repin it. Otherwise give the required heads-up, unpin that exact chat through the supported direct control, and verify its absence before any next approved removal. Unpinning does not cancel work or archive the chat.
+For a request for the agent to unpin, resolve an ambiguous name to the exact target before acting. Read its current native pin state: if it is already unpinned, acknowledge that and do not replay the mutation or repin it. Otherwise give the required heads-up, unpin that exact chat through the supported direct control, and verify its absence before any next approved removal. A permanent/manual unpin means done for Ethan and closes future cross-chat contact as above; it does not archive the chat.
 
 
 ### Approved unpin
