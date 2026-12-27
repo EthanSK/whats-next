@@ -24,7 +24,7 @@
   "format": 1,
   "generator": "whats-next/publication/export.py",
   "inputs_sha256": {
-    "agentic-system/docs/footer.js": "6f70e6af4b720f4f7052ae13b1031692924f5a10e5218df6620a23a5214abcc5",
+    "agentic-system/docs/footer.js": "a80e5713d6efc39d0f88f6983e66f68e8a94ff7850fffaec965d3088822c6599",
     "new-chat-instructions/SKILL.md": "5cc874c25c04001894a0cf7eb0a4ab715049248c6efe2c14d9621da1c95acfa9",
     "new-chat-instructions/references/voice-coordinator-cleanup.md": "20e95ee271dcb1f3fce720947aa9f72f0e10eff6e0503f7a5c6bbf1087181675",
     "skill-factory/references/public-skill-updates.md": "c42756c61e3b05eec2895c592843c54fb795afbc0bee23f0324352bf3e272baf",
