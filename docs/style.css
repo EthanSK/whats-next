@@ -1602,6 +1602,33 @@ figcaption {
   line-height: 1.6;
 }
 
+.website-credits {
+  position: relative;
+  max-width: min(22rem, 90%);
+  margin: 0 auto;
+  text-align: center;
+  font: 400 14px/1.5 var(--ui);
+}
+
+.website-credits summary {
+  width: fit-content;
+  margin: auto;
+  min-height: 44px;
+  padding: 5px 12px;
+  font-size: max(12px, .75rem);
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  list-style: none;
+}
+
+.website-credits summary::-webkit-details-marker { display: none; }
+.website-credits summary:focus-visible { outline: 2px solid currentColor; }
+.website-credits h2 { font: 600 18px/1.4 var(--ui); margin: 1rem auto; }
+.website-credits ol { list-style: none; margin: 0; padding: 0; }
+.website-credits li { padding: 12px 0; border-top: 1px solid currentColor; }
+.website-credits a { display: block; padding: 8px; color: inherit; }
+
 .footer-leaves {
   position: absolute;
   bottom: -2.5rem;
